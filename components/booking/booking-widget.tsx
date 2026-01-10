@@ -79,7 +79,7 @@ export function BookingWidget() {
   };
 
   return (
-    <section className="py-20 lg:py-28 bg-cream">
+    <section className="py-24 lg:py-32 bg-blush-50">
       <Container size="md">
         {/* Section Header */}
         <motion.div
@@ -88,13 +88,14 @@ export function BookingWidget() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <span className="text-sm tracking-[0.3em] uppercase text-primary-600 font-medium">
+          <span className="inline-block text-sm tracking-[0.3em] uppercase text-rose-700 font-medium mb-4">
             Book Your Visit
           </span>
-          <h2 className="text-4xl md:text-5xl font-serif font-bold text-noir mt-4 mb-6">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-noir mb-6">
             Schedule an Appointment
           </h2>
-          <p className="text-charcoal/70 max-w-xl mx-auto">
+          <div className="section-divider mb-6" />
+          <p className="text-lg text-charcoal/70 max-w-xl mx-auto">
             Choose your service, select your preferred stylist, and pick a time that works for you.
           </p>
         </motion.div>
@@ -118,9 +119,9 @@ export function BookingWidget() {
                     <div
                       className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
                         isActive
-                          ? 'bg-primary-500 text-white shadow-lg shadow-primary-500/30'
+                          ? 'bg-rose-700 text-white shadow-lg shadow-rose-700/30'
                           : isCompleted
-                          ? 'bg-primary-500 text-white'
+                          ? 'bg-rose-700 text-white'
                           : 'bg-white text-charcoal/40 border-2 border-blush-200'
                       }`}
                     >
@@ -194,7 +195,7 @@ function ServiceStep({
     <div className="space-y-6">
       {!selectedCategory ? (
         <>
-          <h3 className="text-xl font-serif font-semibold text-noir text-center mb-6">
+          <h3 className="text-xl font-display text-noir text-center mb-6">
             Select a Service Category
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -227,7 +228,7 @@ function ServiceStep({
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
-            <h3 className="text-xl font-serif font-semibold text-noir">
+            <h3 className="text-xl font-display text-noir">
               Select a Service
             </h3>
           </div>
@@ -241,7 +242,7 @@ function ServiceStep({
                   className="w-full flex items-center justify-between p-4 bg-white rounded-xl hover:shadow-md transition-all duration-300 group"
                 >
                   <div className="text-left">
-                    <span className="font-medium text-noir group-hover:text-primary-600 transition-colors">
+                    <span className="font-medium text-noir group-hover:text-rose-700 transition-colors">
                       {service.name}
                     </span>
                     <div className="flex items-center gap-3 mt-1 text-sm text-charcoal/60">
@@ -252,10 +253,10 @@ function ServiceStep({
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-serif font-semibold text-primary-600">
+                    <span className="font-display text-rose-700">
                       {service.price}
                     </span>
-                    <ChevronRight className="w-5 h-5 text-charcoal/30 group-hover:text-primary-500 transition-colors" />
+                    <ChevronRight className="w-5 h-5 text-charcoal/30 group-hover:text-rose-600 transition-colors" />
                   </div>
                 </button>
               ))}
@@ -282,7 +283,7 @@ function StylistStep({
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <h3 className="text-xl font-serif font-semibold text-noir">
+        <h3 className="text-xl font-display text-noir">
           Choose Your Stylist
         </h3>
       </div>
@@ -290,17 +291,17 @@ function StylistStep({
       {/* No Preference Option */}
       <button
         onClick={() => onSelect('No Preference')}
-        className="w-full flex items-center justify-between p-4 bg-white rounded-xl hover:shadow-md transition-all duration-300 group border-2 border-dashed border-blush-200 hover:border-primary-300"
+        className="w-full flex items-center justify-between p-4 bg-white rounded-xl hover:shadow-md transition-all duration-300 group border-2 border-dashed border-blush-200 hover:border-rose-300"
       >
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-full bg-blush-100 flex items-center justify-center">
             <User className="w-6 h-6 text-charcoal/40" />
           </div>
-          <span className="font-medium text-charcoal/70 group-hover:text-primary-600 transition-colors">
+          <span className="font-medium text-charcoal/70 group-hover:text-rose-700 transition-colors">
             No Preference - First Available
           </span>
         </div>
-        <ChevronRight className="w-5 h-5 text-charcoal/30 group-hover:text-primary-500 transition-colors" />
+        <ChevronRight className="w-5 h-5 text-charcoal/30 group-hover:text-rose-600 transition-colors" />
       </button>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -319,14 +320,14 @@ function StylistStep({
               />
             </div>
             <div className="flex-grow min-w-0">
-              <span className="font-medium text-noir group-hover:text-primary-600 transition-colors block">
+              <span className="font-medium text-noir group-hover:text-rose-700 transition-colors block">
                 {stylist.name}
               </span>
               <span className="text-sm text-charcoal/60 truncate block">
                 {stylist.title}
               </span>
             </div>
-            <ChevronRight className="w-5 h-5 text-charcoal/30 group-hover:text-primary-500 transition-colors flex-shrink-0" />
+            <ChevronRight className="w-5 h-5 text-charcoal/30 group-hover:text-rose-600 transition-colors flex-shrink-0" />
           </button>
         ))}
       </div>
@@ -391,7 +392,7 @@ function DateTimeStep({
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <h3 className="text-xl font-serif font-semibold text-noir">
+        <h3 className="text-xl font-display text-noir">
           Select Date & Time
         </h3>
       </div>
@@ -406,7 +407,7 @@ function DateTimeStep({
               onClick={() => setSelectedDate(date.value)}
               className={`flex-shrink-0 w-20 py-3 rounded-xl transition-all duration-300 ${
                 selectedDate === date.value
-                  ? 'bg-primary-500 text-white shadow-lg shadow-primary-500/30'
+                  ? 'bg-rose-700 text-white shadow-lg shadow-rose-700/30'
                   : 'bg-white text-charcoal hover:bg-blush-50'
               }`}
             >
@@ -432,7 +433,7 @@ function DateTimeStep({
                 onClick={() => setSelectedTime(time)}
                 className={`py-2 px-3 rounded-lg text-sm transition-all duration-300 ${
                   selectedTime === time
-                    ? 'bg-primary-500 text-white shadow-md'
+                    ? 'bg-rose-700 text-white shadow-md'
                     : 'bg-white text-charcoal hover:bg-blush-50'
                 }`}
               >
@@ -485,7 +486,7 @@ function ConfirmStep({
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <h3 className="text-xl font-serif font-semibold text-noir">
+        <h3 className="text-xl font-display text-noir">
           Confirm Your Appointment
         </h3>
       </div>
@@ -498,7 +499,7 @@ function ConfirmStep({
               <p className="font-medium text-noir mt-1">{bookingData.service}</p>
               <p className="text-sm text-charcoal/60">{bookingData.category}</p>
             </div>
-            <Scissors className="w-5 h-5 text-primary-500" />
+            <Scissors className="w-5 h-5 text-rose-600" />
           </div>
 
           <div className="flex justify-between items-start pb-4 border-b border-blush-100">
@@ -506,7 +507,7 @@ function ConfirmStep({
               <span className="text-sm text-charcoal/60">Stylist</span>
               <p className="font-medium text-noir mt-1">{bookingData.stylist}</p>
             </div>
-            <User className="w-5 h-5 text-primary-500" />
+            <User className="w-5 h-5 text-rose-600" />
           </div>
 
           <div className="flex justify-between items-start pb-4 border-b border-blush-100">
@@ -514,7 +515,7 @@ function ConfirmStep({
               <span className="text-sm text-charcoal/60">Date</span>
               <p className="font-medium text-noir mt-1">{formattedDate}</p>
             </div>
-            <Calendar className="w-5 h-5 text-primary-500" />
+            <Calendar className="w-5 h-5 text-rose-600" />
           </div>
 
           <div className="flex justify-between items-start">
@@ -522,7 +523,7 @@ function ConfirmStep({
               <span className="text-sm text-charcoal/60">Time</span>
               <p className="font-medium text-noir mt-1">{bookingData.time}</p>
             </div>
-            <Clock className="w-5 h-5 text-primary-500" />
+            <Clock className="w-5 h-5 text-rose-600" />
           </div>
         </div>
       </Card>

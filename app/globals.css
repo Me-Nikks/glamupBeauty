@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   html {
@@ -15,7 +15,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif;
+    @apply font-display tracking-wide;
   }
 }
 
@@ -27,7 +27,7 @@
 
   .link-underline::after {
     content: '';
-    @apply absolute left-0 bottom-0 w-0 h-0.5 bg-primary-500 transition-all duration-300;
+    @apply absolute left-0 bottom-0 w-0 h-0.5 bg-rose-800 transition-all duration-300;
   }
 
   .link-underline:hover::after {
@@ -36,7 +36,12 @@
 
   /* Glamorous gradient text */
   .text-gradient-glamour {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-rose-gold-400 via-primary-500 to-rose-gold-400;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blush-400 via-rose-600 to-gold-500;
+  }
+
+  /* Gold shimmer text */
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-400 via-gold-500 to-gold-400;
   }
 
   /* Shimmer effect */
@@ -44,26 +49,30 @@
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(255, 255, 255, 0.2),
+      rgba(212, 175, 55, 0.3),
       transparent
     );
     background-size: 200% 100%;
     animation: shimmer 2s linear infinite;
   }
 
-  /* Glass morphism */
+  /* Glass morphism - feminine version */
   .glass {
-    @apply bg-white/80 backdrop-blur-md border border-white/20;
+    @apply bg-white/80 backdrop-blur-md border border-blush-100/50;
+  }
+
+  .glass-dark {
+    @apply bg-noir/80 backdrop-blur-md border border-white/10;
   }
 
   /* Elegant card hover */
   .card-hover {
-    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+    @apply transition-all duration-500 hover:shadow-card-hover hover:-translate-y-2;
   }
 
-  /* Rose gold accent border */
-  .border-accent {
-    border-image: linear-gradient(135deg, #f7c1b1 0%, #e87a5c 100%) 1;
+  /* Gold accent border */
+  .border-gold-gradient {
+    border-image: linear-gradient(135deg, #d4af37 0%, #f0d78c 50%, #d4af37 100%) 1;
   }
 
   /* Luxury button glow */
@@ -73,23 +82,97 @@
 
   .btn-glow::before {
     content: '';
-    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full;
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full;
     animation: glow 3s ease-in-out infinite;
   }
 
-  /* Section divider */
+  /* Section divider - rose to gold */
   .section-divider {
-    @apply w-24 h-1 bg-gradient-to-r from-rose-gold-400 to-primary-500 mx-auto rounded-full;
+    @apply w-32 h-1 bg-gradient-to-r from-blush-300 via-rose-600 to-gold-500 mx-auto rounded-full;
+  }
+
+  /* Instagram-style card */
+  .instagram-card {
+    @apply bg-white rounded-2xl overflow-hidden shadow-card transition-all duration-300;
+  }
+
+  .instagram-card:hover {
+    @apply shadow-card-hover -translate-y-1;
+  }
+
+  /* Premium badge */
+  .badge-gold {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gradient-gold text-noir;
+  }
+
+  /* Feminine button */
+  .btn-blush {
+    @apply bg-blush-100 text-rose-800 hover:bg-blush-200 transition-all duration-300;
+  }
+
+  /* Rose button */
+  .btn-rose {
+    @apply bg-rose-800 text-white hover:bg-rose-900 transition-all duration-300 shadow-glow-rose;
+  }
+
+  /* Gold accent button */
+  .btn-gold {
+    @apply bg-gradient-gold text-noir font-semibold hover:shadow-glow-gold transition-all duration-300;
   }
 
   /* Elegant blockquote */
   .blockquote-elegant {
-    @apply relative pl-6 border-l-4 border-primary-300 italic;
+    @apply relative pl-6 border-l-4 border-rose-300 italic;
   }
 
   .blockquote-elegant::before {
     content: '"';
-    @apply absolute -top-4 -left-2 text-6xl text-primary-200 font-serif;
+    @apply absolute -top-4 -left-2 text-6xl text-blush-200 font-display;
+  }
+
+  /* Service category card */
+  .service-card {
+    @apply relative overflow-hidden rounded-3xl bg-white shadow-card transition-all duration-500;
+  }
+
+  .service-card:hover {
+    @apply shadow-card-hover -translate-y-2;
+  }
+
+  .service-card::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-t from-noir/60 via-noir/20 to-transparent opacity-0 transition-opacity duration-300;
+  }
+
+  .service-card:hover::after {
+    @apply opacity-100;
+  }
+
+  /* Stylist card */
+  .stylist-card {
+    @apply relative overflow-hidden rounded-3xl bg-white shadow-card transition-all duration-500;
+  }
+
+  .stylist-card:hover {
+    @apply shadow-glow-pink;
+  }
+
+  /* Instagram feed style */
+  .insta-grid {
+    @apply grid grid-cols-2 md:grid-cols-3 gap-1;
+  }
+
+  .insta-item {
+    @apply relative aspect-square overflow-hidden cursor-pointer;
+  }
+
+  .insta-item::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-t from-noir/70 via-transparent to-transparent opacity-0 transition-opacity duration-300;
+  }
+
+  .insta-item:hover::after {
+    @apply opacity-100;
   }
 }
 
@@ -103,7 +186,11 @@
     text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
   }
 
-  /* Custom scrollbar */
+  .text-shadow-glow {
+    text-shadow: 0 0 30px rgba(252, 231, 243, 0.5);
+  }
+
+  /* Custom scrollbar - feminine */
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: theme('colors.blush.300') transparent;
@@ -123,7 +210,7 @@
   }
 
   .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    @apply bg-blush-400;
+    @apply bg-rose-400;
   }
 
   /* Hide scrollbar */
@@ -145,7 +232,18 @@
     aspect-ratio: 4/3;
   }
 
+  .aspect-instagram {
+    aspect-ratio: 1/1;
+  }
+
   /* Line clamp */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
   .line-clamp-3 {
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -155,7 +253,7 @@
 
   /* Image hover zoom */
   .img-zoom {
-    @apply transition-transform duration-500;
+    @apply transition-transform duration-700;
   }
 
   .img-zoom:hover {
@@ -164,7 +262,20 @@
 
   /* Soft focus ring */
   .focus-ring-soft {
-    @apply focus:outline-none focus:ring-2 focus:ring-primary-300 focus:ring-offset-2;
+    @apply focus:outline-none focus:ring-2 focus:ring-blush-300 focus:ring-offset-2;
+  }
+
+  /* Gradient borders */
+  .border-gradient-blush {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #fce7f3, #9f1239) border-box;
+  }
+
+  .border-gradient-gold {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #d4af37, #f0d78c, #d4af37) border-box;
   }
 }
 
@@ -205,14 +316,25 @@
   }
 }
 
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
 /* Selection color */
 ::selection {
-  @apply bg-primary-200 text-noir;
+  @apply bg-blush-200 text-noir;
 }
 
 /* Focus visible for accessibility */
 :focus-visible {
-  @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+  @apply outline-none ring-2 ring-rose-500 ring-offset-2;
 }
 
 /* Smooth image loading */
@@ -233,4 +355,80 @@ img[data-loaded="true"] {
   .no-print {
     display: none !important;
   }
+}
+
+/* Custom cursor for interactive elements */
+.cursor-fancy {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='8' fill='%23fce7f3' stroke='%239f1239' stroke-width='2'/%3E%3C/svg%3E") 16 16, pointer;
+}
+
+/* ===== Beauty/Salon Animations ===== */
+
+/* Sparkle */
+@keyframes sparkle-beauty {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+/* Hair flow */
+@keyframes hairFlow {
+  0%, 100% { transform: translateX(0) skewX(0deg); }
+  50% { transform: translateX(5px) skewX(2deg); }
+}
+
+/* Mirror shine */
+@keyframes mirrorShine {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Lipstick swipe */
+@keyframes lipstickSwipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* Blush glow */
+@keyframes blushGlow {
+  0%, 100% { filter: brightness(1) saturate(1); }
+  50% { filter: brightness(1.1) saturate(1.2); }
+}
+
+.animate-sparkle { animation: sparkle-beauty 2s ease-in-out infinite; }
+.animate-hair-flow { animation: hairFlow 3s ease-in-out infinite; }
+.animate-mirror-shine {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  background-size: 200% 100%;
+  animation: mirrorShine 2s linear infinite;
+}
+.animate-lipstick { animation: lipstickSwipe 0.8s ease-out forwards; }
+.animate-blush { animation: blushGlow 3s ease-in-out infinite; }
+
+/* Service card */
+.beauty-service-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.beauty-service-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(159, 18, 57, 0.15);
+}
+
+/* Stylist card - enhanced */
+.stylist-card-animated {
+  transition: all 0.5s ease;
+}
+.stylist-card-animated:hover {
+  transform: scale(1.03);
+}
+.stylist-card-animated:hover img {
+  filter: saturate(1.2);
+}
+
+/* Gallery image */
+.gallery-image {
+  transition: all 0.4s ease;
+}
+.gallery-image:hover {
+  transform: scale(1.05);
+  z-index: 10;
 }

@@ -1,20 +1,21 @@
 import type { Metadata } from 'next';
-import { Playfair_Display, Lato } from 'next/font/google';
+import { Italiana, Poppins } from 'next/font/google';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { siteConfig } from '@/lib/config';
 import './globals.css';
 
-const playfair = Playfair_Display({
+const italiana = Italiana({
   subsets: ['latin'],
-  variable: '--font-playfair',
+  weight: '400',
+  variable: '--font-italiana',
   display: 'swap',
 });
 
-const lato = Lato({
+const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['100', '300', '400', '700', '900'],
-  variable: '--font-lato',
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-poppins',
   display: 'swap',
 });
 
@@ -25,23 +26,25 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
-    'beauty salon',
+    'beauty bar',
     'hair salon',
+    'balayage',
+    'lash extensions',
     'nail salon',
     'makeup artist',
-    'balayage',
+    'bridal beauty',
     'hair color',
-    'bridal makeup',
-    'lash extensions',
-    'Beverly Hills salon',
+    'Los Angeles salon',
     'luxury beauty',
+    'Instagram-worthy hair',
+    'aesthetics studio',
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://luxebeautylounge.com',
+    url: 'https://blushbeautybar.com',
     siteName: siteConfig.name,
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
@@ -72,7 +75,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${lato.variable}`}>
+    <html lang="en" className={`${italiana.variable} ${poppins.variable}`}>
       <body className="font-sans antialiased">
         <Navbar />
         <main className="min-h-screen">{children}</main>

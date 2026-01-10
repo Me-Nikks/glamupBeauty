@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Phone, Instagram, Facebook } from 'lucide-react';
+import { Menu, X, Phone, Instagram, Facebook, Calendar } from 'lucide-react';
 import { Container } from '@/components/ui/container';
 import { Button } from '@/components/ui/button';
 import { siteConfig, navigation } from '@/lib/config';
@@ -42,19 +42,19 @@ export function Navbar() {
             >
               <span
                 className={clsx(
-                  'text-2xl md:text-3xl font-serif font-bold tracking-tight transition-colors duration-300',
+                  'text-2xl md:text-3xl font-display tracking-wide transition-colors duration-300',
                   isScrolled ? 'text-noir' : 'text-noir'
                 )}
               >
-                {siteConfig.name.split(' ')[0]}
+                Blush
               </span>
               <span
                 className={clsx(
-                  'text-xs md:text-sm tracking-[0.3em] uppercase -mt-1 transition-colors duration-300',
-                  isScrolled ? 'text-primary-600' : 'text-primary-600'
+                  'text-xs md:text-sm tracking-[0.2em] uppercase -mt-1 transition-colors duration-300',
+                  isScrolled ? 'text-rose-700' : 'text-rose-700'
                 )}
               >
-                {siteConfig.name.split(' ').slice(1).join(' ')}
+                Beauty Bar
               </span>
             </motion.div>
           </Link>
@@ -71,12 +71,12 @@ export function Navbar() {
                 <Link
                   href={item.href}
                   className={clsx(
-                    'text-sm font-medium tracking-wide transition-colors duration-300 hover:text-primary-600 relative group',
+                    'text-sm font-medium tracking-wide transition-colors duration-300 hover:text-rose-700 relative group',
                     isScrolled ? 'text-noir' : 'text-noir'
                   )}
                 >
                   {item.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-rose-600 transition-all duration-300 group-hover:w-full" />
                 </Link>
               </motion.div>
             ))}
@@ -87,7 +87,7 @@ export function Navbar() {
             <a
               href={`tel:${siteConfig.phone}`}
               className={clsx(
-                'flex items-center gap-2 text-sm transition-colors duration-300',
+                'flex items-center gap-2 text-sm transition-colors duration-300 hover:text-rose-700',
                 isScrolled ? 'text-charcoal' : 'text-charcoal'
               )}
             >
@@ -96,6 +96,7 @@ export function Navbar() {
             </a>
             <Link href="/book">
               <Button variant="rose" size="sm">
+                <Calendar className="w-4 h-4 mr-2" />
                 Book Now
               </Button>
             </Link>
@@ -137,7 +138,7 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       onClick={() => setIsOpen(false)}
-                      className="block py-2 text-lg font-medium text-noir hover:text-primary-600 transition-colors"
+                      className="block py-2 text-lg font-medium text-noir hover:text-rose-700 transition-colors"
                     >
                       {item.name}
                     </Link>
@@ -158,7 +159,7 @@ export function Navbar() {
                       href={siteConfig.social.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-charcoal hover:text-primary-600 transition-colors"
+                      className="text-charcoal hover:text-rose-700 transition-colors"
                     >
                       <Instagram className="w-5 h-5" />
                     </a>
@@ -166,7 +167,7 @@ export function Navbar() {
                       href={siteConfig.social.facebook}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-charcoal hover:text-primary-600 transition-colors"
+                      className="text-charcoal hover:text-rose-700 transition-colors"
                     >
                       <Facebook className="w-5 h-5" />
                     </a>
@@ -174,6 +175,7 @@ export function Navbar() {
 
                   <Link href="/book" onClick={() => setIsOpen(false)}>
                     <Button variant="rose" fullWidth>
+                      <Calendar className="w-5 h-5 mr-2" />
                       Book Appointment
                     </Button>
                   </Link>

@@ -1,32 +1,33 @@
 export const siteConfig = {
-  name: 'Luxe Beauty Lounge',
+  name: 'Blush Beauty Bar',
   tagline: 'Where Beauty Meets Artistry',
-  description: 'Experience luxury beauty services in an elegant, relaxing atmosphere. From precision cuts to flawless color, our expert stylists create looks that inspire confidence.',
-  phone: '(555) 234-5678',
-  email: 'hello@luxebeautylounge.com',
+  description: 'Experience premium hair and aesthetics services at Blush Beauty Bar. From stunning balayage to flawless lashes, our expert stylists create Instagram-worthy looks that inspire confidence.',
+  phone: '(555) 789-2580',
+  email: 'hello@blushbeautybar.com',
   address: {
-    street: '456 Glamour Avenue',
-    suite: 'Suite 200',
-    city: 'Beverly Hills',
+    street: '1245 Rose Boulevard',
+    suite: 'Suite 100',
+    city: 'Los Angeles',
     state: 'CA',
-    zip: '90210',
+    zip: '90028',
   },
   hours: {
     monday: '10:00 AM - 7:00 PM',
     tuesday: '10:00 AM - 7:00 PM',
     wednesday: '10:00 AM - 8:00 PM',
     thursday: '10:00 AM - 8:00 PM',
-    friday: '9:00 AM - 8:00 PM',
-    saturday: '9:00 AM - 6:00 PM',
-    sunday: 'Closed',
+    friday: '9:00 AM - 9:00 PM',
+    saturday: '9:00 AM - 7:00 PM',
+    sunday: '10:00 AM - 5:00 PM',
   },
   social: {
-    instagram: 'https://instagram.com/luxebeautylounge',
-    facebook: 'https://facebook.com/luxebeautylounge',
-    pinterest: 'https://pinterest.com/luxebeautylounge',
-    tiktok: 'https://tiktok.com/@luxebeautylounge',
+    instagram: 'https://instagram.com/blushbeautybar',
+    facebook: 'https://facebook.com/blushbeautybar',
+    pinterest: 'https://pinterest.com/blushbeautybar',
+    tiktok: 'https://tiktok.com/@blushbeautybar',
   },
-  bookingUrl: 'https://booking.luxebeautylounge.com',
+  bookingUrl: 'https://booking.blushbeautybar.com',
+  instagramHandle: '@blushbeautybar',
 };
 
 export interface ServiceItem {
@@ -41,265 +42,251 @@ export interface ServiceCategory {
   name: string;
   description: string;
   image: string;
+  icon: string;
+  startingPrice: string;
   services: ServiceItem[];
 }
 
 export const serviceCategories: ServiceCategory[] = [
   {
-    slug: 'hair-cuts-styling',
-    name: 'Hair Cuts & Styling',
-    description: 'Precision cuts and expert styling tailored to enhance your unique features and lifestyle.',
+    slug: 'hair',
+    name: 'Hair',
+    description: 'Precision cuts, stunning color, and expert styling by our master stylists.',
     image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&h=600&fit=crop',
+    icon: 'scissors',
+    startingPrice: '$75+',
     services: [
       {
-        name: 'Signature Haircut',
-        description: 'Consultation, shampoo, precision cut, and blowout',
-        price: '$85+',
-        duration: '60 min',
-      },
-      {
-        name: 'Luxe Blowout',
+        name: 'Signature Blowout',
         description: 'Shampoo, conditioning treatment, and styled blowout',
-        price: '$65',
-        duration: '45 min',
-      },
-      {
-        name: 'Bang Trim',
-        description: 'Quick bang maintenance between cuts',
-        price: '$20',
-        duration: '15 min',
-      },
-      {
-        name: 'Updo & Special Occasion',
-        description: 'Elegant styling for weddings, galas, and events',
-        price: '$120+',
-        duration: '75 min',
-      },
-      {
-        name: 'Bridal Hair Trial',
-        description: 'Consultation and trial run for your wedding day look',
-        price: '$150',
-        duration: '90 min',
-      },
-      {
-        name: "Children's Cut",
-        description: 'Haircut for children 12 and under',
-        price: '$45',
-        duration: '30 min',
-      },
-    ],
-  },
-  {
-    slug: 'hair-color',
-    name: 'Hair Color',
-    description: 'From subtle dimension to bold transformation, our colorists create stunning, healthy color.',
-    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&h=600&fit=crop',
-    services: [
-      {
-        name: 'Single Process Color',
-        description: 'All-over color for gray coverage or color change',
-        price: '$95+',
-        duration: '90 min',
-      },
-      {
-        name: 'Partial Highlights',
-        description: 'Face-framing highlights or partial foils',
-        price: '$145+',
-        duration: '120 min',
-      },
-      {
-        name: 'Full Highlights',
-        description: 'Full head of foil highlights',
-        price: '$195+',
-        duration: '150 min',
-      },
-      {
-        name: 'Balayage',
-        description: 'Hand-painted, sun-kissed dimension',
-        price: '$225+',
-        duration: '180 min',
-      },
-      {
-        name: 'Color Correction',
-        description: 'Corrective color services - consultation required',
-        price: '$200+/hr',
-        duration: 'Varies',
-      },
-      {
-        name: 'Gloss Treatment',
-        description: 'Adds shine and tones to enhance your color',
-        price: '$55',
-        duration: '30 min',
-      },
-    ],
-  },
-  {
-    slug: 'hair-treatments',
-    name: 'Hair Treatments',
-    description: 'Restore, repair, and rejuvenate your hair with our luxurious treatment menu.',
-    image: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&h=600&fit=crop',
-    services: [
-      {
-        name: 'Deep Conditioning',
-        description: 'Intensive moisture treatment for dry, damaged hair',
-        price: '$45',
-        duration: '30 min',
-      },
-      {
-        name: 'Keratin Smoothing',
-        description: 'Reduces frizz and adds shine for 3-4 months',
-        price: '$350+',
-        duration: '180 min',
-      },
-      {
-        name: 'Scalp Treatment',
-        description: 'Detoxifying and nourishing scalp therapy',
-        price: '$65',
-        duration: '45 min',
-      },
-      {
-        name: 'Olaplex Bond Repair',
-        description: 'Repairs broken hair bonds for stronger hair',
         price: '$75',
         duration: '45 min',
       },
       {
-        name: 'Hair Botox',
-        description: 'Smoothing treatment without formaldehyde',
-        price: '$275+',
+        name: 'Precision Haircut',
+        description: 'Consultation, shampoo, precision cut, and style',
+        price: '$95+',
+        duration: '60 min',
+      },
+      {
+        name: 'Balayage',
+        description: 'Hand-painted, sun-kissed dimension with toner',
+        price: '$285+',
+        duration: '180 min',
+      },
+      {
+        name: 'Full Highlights',
+        description: 'Full head of foil highlights with toner',
+        price: '$225+',
         duration: '150 min',
+      },
+      {
+        name: 'Root Touch-Up',
+        description: 'All-over root color refresh',
+        price: '$95+',
+        duration: '75 min',
+      },
+      {
+        name: 'Gloss Treatment',
+        description: 'Adds shine and refreshes color tone',
+        price: '$65',
+        duration: '30 min',
+      },
+      {
+        name: 'Keratin Smoothing',
+        description: 'Reduces frizz for smooth, shiny hair lasting 3-4 months',
+        price: '$395+',
+        duration: '180 min',
+      },
+      {
+        name: 'Bridal Hair',
+        description: 'Trial included. Elegant styling for your special day',
+        price: '$350+',
+        duration: '120 min',
       },
     ],
   },
   {
     slug: 'nails',
-    name: 'Nail Services',
-    description: 'Pamper your hands and feet with our meticulous nail artistry.',
+    name: 'Nails',
+    description: 'Luxurious manicures and pedicures with premium polish and nail art.',
     image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&h=600&fit=crop',
+    icon: 'sparkles',
+    startingPrice: '$45+',
     services: [
       {
-        name: 'Classic Manicure',
-        description: 'Nail shaping, cuticle care, massage, and polish',
-        price: '$35',
-        duration: '30 min',
-      },
-      {
-        name: 'Luxe Spa Manicure',
-        description: 'Extended treatment with mask, hot towels, and massage',
-        price: '$55',
-        duration: '45 min',
+        name: 'Blush Signature Mani',
+        description: 'Nail shaping, cuticle care, massage, and luxury polish',
+        price: '$45',
+        duration: '35 min',
       },
       {
         name: 'Gel Manicure',
-        description: 'Long-lasting gel polish application',
-        price: '$50',
+        description: 'Long-lasting gel polish with nail care',
+        price: '$65',
         duration: '45 min',
       },
       {
-        name: 'Classic Pedicure',
-        description: 'Foot soak, exfoliation, nail care, and polish',
-        price: '$55',
-        duration: '45 min',
+        name: 'Spa Pedicure',
+        description: 'Foot soak, exfoliation, massage, and polish',
+        price: '$75',
+        duration: '60 min',
       },
       {
-        name: 'Luxe Spa Pedicure',
-        description: 'Deluxe treatment with paraffin and extended massage',
-        price: '$85',
+        name: 'Luxury Spa Pedicure',
+        description: 'Extended treatment with paraffin, hot stones, and extended massage',
+        price: '$95',
         duration: '75 min',
       },
       {
         name: 'Nail Art',
         description: 'Custom designs per nail',
-        price: '$5+/nail',
+        price: '$10+/nail',
         duration: 'Varies',
       },
-    ],
-  },
-  {
-    slug: 'makeup',
-    name: 'Makeup Artistry',
-    description: 'From everyday glamour to red carpet ready, our artists enhance your natural beauty.',
-    image: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&h=600&fit=crop',
-    services: [
       {
-        name: 'Everyday Glam',
-        description: 'Polished, natural makeup application',
-        price: '$75',
-        duration: '45 min',
-      },
-      {
-        name: 'Special Occasion',
-        description: 'Event-ready makeup with lashes',
-        price: '$95',
-        duration: '60 min',
-      },
-      {
-        name: 'Bridal Makeup',
-        description: 'Long-lasting, photo-perfect bridal look',
-        price: '$175',
-        duration: '90 min',
-      },
-      {
-        name: 'Bridal Trial',
-        description: 'Consultation and trial for your wedding day',
+        name: 'Gel Extensions',
+        description: 'Full set of gel nail extensions',
         price: '$125',
-        duration: '75 min',
-      },
-      {
-        name: 'Makeup Lesson',
-        description: 'One-on-one tutorial with personalized tips',
-        price: '$150',
         duration: '90 min',
-      },
-      {
-        name: 'Lash Application',
-        description: 'Strip lash application',
-        price: '$25',
-        duration: '15 min',
       },
     ],
   },
   {
-    slug: 'lashes-brows',
-    name: 'Lashes & Brows',
-    description: 'Frame your face with perfectly shaped brows and luscious lashes.',
+    slug: 'lashes',
+    name: 'Lashes',
+    description: 'Lash lifts, tints, and extensions for captivating eyes.',
     image: 'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=800&h=600&fit=crop',
+    icon: 'eye',
+    startingPrice: '$95+',
     services: [
-      {
-        name: 'Brow Shaping',
-        description: 'Expert wax or tweeze to perfect your arch',
-        price: '$28',
-        duration: '20 min',
-      },
-      {
-        name: 'Brow Tint',
-        description: 'Semi-permanent color for fuller-looking brows',
-        price: '$25',
-        duration: '15 min',
-      },
-      {
-        name: 'Brow Lamination',
-        description: 'Trendy brushed-up brow look lasting 6-8 weeks',
-        price: '$75',
-        duration: '45 min',
-      },
       {
         name: 'Lash Lift',
         description: 'Natural lash perm for lifted, curled lashes',
-        price: '$85',
+        price: '$95',
         duration: '60 min',
       },
       {
         name: 'Lash Lift & Tint',
         description: 'Lift with added color for dramatic effect',
-        price: '$110',
+        price: '$125',
         duration: '75 min',
       },
       {
         name: 'Classic Lash Extensions',
         description: 'Full set of individual lash extensions',
-        price: '$195',
+        price: '$225',
         duration: '120 min',
+      },
+      {
+        name: 'Volume Lash Extensions',
+        description: 'Full, fluffy lash look with volume fans',
+        price: '$295',
+        duration: '150 min',
+      },
+      {
+        name: 'Hybrid Lash Extensions',
+        description: 'Mix of classic and volume for dimension',
+        price: '$265',
+        duration: '135 min',
+      },
+      {
+        name: 'Lash Fill',
+        description: 'Maintenance for existing extensions (2-3 weeks)',
+        price: '$85+',
+        duration: '60 min',
+      },
+    ],
+  },
+  {
+    slug: 'facials',
+    name: 'Facials',
+    description: 'Rejuvenating skincare treatments for glowing, healthy skin.',
+    image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&h=600&fit=crop',
+    icon: 'heart',
+    startingPrice: '$125+',
+    services: [
+      {
+        name: 'Signature Glow Facial',
+        description: 'Deep cleansing, exfoliation, and hydration',
+        price: '$125',
+        duration: '60 min',
+      },
+      {
+        name: 'Hydrafacial',
+        description: 'Multi-step treatment for cleansing, extraction, and hydration',
+        price: '$195',
+        duration: '75 min',
+      },
+      {
+        name: 'LED Light Therapy',
+        description: 'Add-on treatment for skin rejuvenation',
+        price: '$50',
+        duration: '20 min',
+      },
+      {
+        name: 'Microneedling',
+        description: 'Collagen-inducing treatment for skin renewal',
+        price: '$295',
+        duration: '60 min',
+      },
+      {
+        name: 'Chemical Peel',
+        description: 'Exfoliating treatment for smoother, brighter skin',
+        price: '$150+',
+        duration: '45 min',
+      },
+      {
+        name: 'Dermaplaning',
+        description: 'Gentle exfoliation removing peach fuzz and dead skin',
+        price: '$95',
+        duration: '45 min',
+      },
+    ],
+  },
+  {
+    slug: 'makeup',
+    name: 'Makeup',
+    description: 'Professional makeup artistry for every occasion.',
+    image: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&h=600&fit=crop',
+    icon: 'star',
+    startingPrice: '$85+',
+    services: [
+      {
+        name: 'Everyday Glam',
+        description: 'Polished, natural makeup application',
+        price: '$85',
+        duration: '45 min',
+      },
+      {
+        name: 'Special Occasion',
+        description: 'Event-ready makeup with lashes',
+        price: '$125',
+        duration: '60 min',
+      },
+      {
+        name: 'Bridal Makeup',
+        description: 'Long-lasting, photo-perfect bridal look',
+        price: '$250',
+        duration: '90 min',
+      },
+      {
+        name: 'Bridal Trial',
+        description: 'Consultation and trial for your wedding day',
+        price: '$175',
+        duration: '75 min',
+      },
+      {
+        name: 'Makeup Lesson',
+        description: 'One-on-one tutorial with personalized tips',
+        price: '$195',
+        duration: '90 min',
+      },
+      {
+        name: 'Brow Shaping & Tint',
+        description: 'Expert brow shaping with semi-permanent tint',
+        price: '$55',
+        duration: '30 min',
       },
     ],
   },
@@ -312,21 +299,23 @@ export interface Stylist {
   bio: string;
   specialties: string[];
   image: string;
-  instagram?: string;
+  instagram: string;
   yearsExperience: number;
   portfolio: string[];
+  featured?: boolean;
 }
 
 export const stylists: Stylist[] = [
   {
-    slug: 'isabella-rose',
-    name: 'Isabella Rose',
-    title: 'Founder & Master Stylist',
-    bio: 'With over 15 years of experience in the beauty industry, Isabella founded Luxe Beauty Lounge with a vision of creating a sanctuary where artistry meets relaxation. She has trained with top colorists in Milan and New York, bringing world-class techniques to every client.',
-    specialties: ['Balayage', 'Color Correction', 'Bridal Styling', 'Precision Cuts'],
+    slug: 'olivia-blake',
+    name: 'Olivia Blake',
+    title: 'Founder & Creative Director',
+    bio: 'With 12 years behind the chair and training in London and NYC, Olivia founded Blush Beauty Bar with a vision of creating an Instagram-worthy destination where artistry meets luxury. Her signature balayage technique has been featured in Allure and Elle.',
+    specialties: ['Balayage', 'Lived-In Color', 'Bridal Styling', 'Transformations'],
     image: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&h=800&fit=crop',
-    instagram: '@isabellacreates',
-    yearsExperience: 15,
+    instagram: '@oliviablakehair',
+    yearsExperience: 12,
+    featured: true,
     portfolio: [
       'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&h=600&fit=crop',
       'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&h=600&fit=crop',
@@ -335,14 +324,15 @@ export const stylists: Stylist[] = [
     ],
   },
   {
-    slug: 'marcus-chen',
-    name: 'Marcus Chen',
-    title: 'Senior Colorist',
-    bio: 'Marcus is renowned for his ability to create dimensional, natural-looking color that complements each clients skin tone and lifestyle. His expertise in both classic and avant-garde techniques has made him a favorite among clients seeking transformation.',
-    specialties: ['Dimensional Color', 'Vivid Colors', 'Highlights', 'Gray Blending'],
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=800&fit=crop',
-    instagram: '@marcuscolorbar',
-    yearsExperience: 10,
+    slug: 'mia-santos',
+    name: 'Mia Santos',
+    title: 'Master Colorist',
+    bio: 'Mia is our go-to for vivid colors and creative transformations. Her color work has earned her a devoted Instagram following and features in multiple beauty publications.',
+    specialties: ['Vivid Colors', 'Color Correction', 'Dimensional Blonde', 'Creative Color'],
+    image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&h=800&fit=crop',
+    instagram: '@miasantoscolor',
+    yearsExperience: 8,
+    featured: true,
     portfolio: [
       'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&h=600&fit=crop',
       'https://images.unsplash.com/photo-1522337094846-8a818192de1f?w=600&h=600&fit=crop',
@@ -351,14 +341,46 @@ export const stylists: Stylist[] = [
     ],
   },
   {
-    slug: 'sophia-martinez',
-    name: 'Sophia Martinez',
-    title: 'Lead Makeup Artist',
-    bio: 'Sophias artistry has graced fashion weeks, editorial shoots, and countless brides special days. Her approach emphasizes enhancing natural beauty while creating looks that photograph flawlessly and last all day.',
-    specialties: ['Bridal Makeup', 'Editorial', 'Airbrush', 'Contouring'],
-    image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&h=800&fit=crop',
-    instagram: '@sophiaglam',
-    yearsExperience: 8,
+    slug: 'jade-chen',
+    name: 'Jade Chen',
+    title: 'Lash Artist & Brow Specialist',
+    bio: 'Jade is our lash and brow queen, known for creating flawless, natural-looking enhancement that photographs beautifully. Certified in multiple lash extension techniques.',
+    specialties: ['Volume Lashes', 'Lash Lifts', 'Brow Lamination', 'Natural Enhancement'],
+    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&h=800&fit=crop',
+    instagram: '@jadechenbeauty',
+    yearsExperience: 6,
+    portfolio: [
+      'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&h=600&fit=crop',
+    ],
+  },
+  {
+    slug: 'bella-rose',
+    name: 'Bella Rose',
+    title: 'Senior Stylist',
+    bio: 'Bella specializes in precision cuts and lived-in styles. Her attention to detail and ability to tailor looks to each clients lifestyle has made her a client favorite.',
+    specialties: ['Precision Cuts', 'Textured Styles', 'Lived-In Color', 'Styling'],
+    image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&h=800&fit=crop',
+    instagram: '@bellarosehair',
+    yearsExperience: 7,
+    portfolio: [
+      'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1522337094846-8a818192de1f?w=600&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&h=600&fit=crop',
+      'https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=600&h=600&fit=crop',
+    ],
+  },
+  {
+    slug: 'sophia-kim',
+    name: 'Sophia Kim',
+    title: 'Makeup Artist & Aesthetician',
+    bio: 'Sophia brings her fine arts background to every makeup application. Her work has graced weddings, fashion shows, and editorial shoots throughout LA.',
+    specialties: ['Bridal Makeup', 'Editorial', 'Facials', 'Skincare'],
+    image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&h=800&fit=crop',
+    instagram: '@sophiakimartistry',
+    yearsExperience: 9,
     portfolio: [
       'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&h=600&fit=crop',
       'https://images.unsplash.com/photo-1515688594390-b649af70d282?w=600&h=600&fit=crop',
@@ -367,51 +389,19 @@ export const stylists: Stylist[] = [
     ],
   },
   {
-    slug: 'aiden-brooks',
-    name: 'Aiden Brooks',
-    title: 'Stylist & Texture Expert',
-    bio: 'Aiden specializes in working with all hair textures, from tight coils to flowing waves. His dedication to continuing education ensures he stays current with the latest techniques for healthy, beautiful hair of every type.',
-    specialties: ['Natural Hair', 'Curl Specialist', 'Protective Styles', 'Precision Cuts'],
-    image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&h=800&fit=crop',
-    instagram: '@aidencuts',
-    yearsExperience: 7,
-    portfolio: [
-      'https://images.unsplash.com/photo-1522337094846-8a818192de1f?w=600&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1605980776566-0427bb5e3e57?w=600&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1534180477871-5d6cc81f3920?w=600&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&h=600&fit=crop',
-    ],
-  },
-  {
-    slug: 'emma-wright',
-    name: 'Emma Wright',
+    slug: 'nina-patel',
+    name: 'Nina Patel',
     title: 'Nail Artist',
-    bio: 'Emma transforms nails into miniature works of art. With formal training in fine arts and nail technology, she brings a unique creative perspective to every manicure, from elegant French tips to intricate nail art.',
-    specialties: ['Nail Art', 'Gel Extensions', 'Spa Treatments', 'Nail Health'],
-    image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&h=800&fit=crop',
-    instagram: '@emmacreates',
-    yearsExperience: 6,
+    bio: 'Nina transforms nails into works of art. Her intricate nail designs and attention to detail have made her an Instagram sensation.',
+    specialties: ['Nail Art', 'Gel Extensions', 'Ombre Nails', 'Custom Designs'],
+    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=800&fit=crop',
+    instagram: '@ninanailsla',
+    yearsExperience: 5,
     portfolio: [
       'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=600&fit=crop',
       'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=600&h=600&fit=crop',
       'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&h=600&fit=crop',
       'https://images.unsplash.com/photo-1571290274554-6a2eaa771e5f?w=600&h=600&fit=crop',
-    ],
-  },
-  {
-    slug: 'luna-kim',
-    name: 'Luna Kim',
-    title: 'Lash & Brow Specialist',
-    bio: 'Luna is our dedicated lash and brow expert, certified in multiple lash extension techniques and microblading. Her meticulous attention to detail and artistic eye create frames that enhance every face.',
-    specialties: ['Lash Extensions', 'Brow Lamination', 'Lash Lifts', 'Brow Shaping'],
-    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&h=800&fit=crop',
-    instagram: '@lunalashes',
-    yearsExperience: 5,
-    portfolio: [
-      'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&h=600&fit=crop',
-      'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&h=600&fit=crop',
     ],
   },
 ];
@@ -423,6 +413,7 @@ export interface GalleryItem {
   stylist: string;
   description: string;
   beforeImage?: string;
+  likes: number;
 }
 
 export const galleryItems: GalleryItem[] = [
@@ -430,85 +421,97 @@ export const galleryItems: GalleryItem[] = [
     id: '1',
     image: 'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=800&h=800&fit=crop',
     category: 'hair',
-    stylist: 'Isabella Rose',
-    description: 'Elegant bridal updo with soft waves',
+    stylist: 'Olivia Blake',
+    description: 'Bridal waves with face-framing highlights',
+    likes: 1247,
   },
   {
     id: '2',
     image: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&h=800&fit=crop',
     category: 'color',
-    stylist: 'Marcus Chen',
-    description: 'Sun-kissed balayage on brunette base',
+    stylist: 'Olivia Blake',
+    description: 'Sun-kissed balayage transformation',
+    likes: 2156,
   },
   {
     id: '3',
     image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&h=800&fit=crop',
     category: 'color',
-    stylist: 'Marcus Chen',
-    description: 'Dimensional blonde highlights',
+    stylist: 'Mia Santos',
+    description: 'Dimensional blonde with shadow root',
+    likes: 1834,
   },
   {
     id: '4',
     image: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&h=800&fit=crop',
     category: 'makeup',
-    stylist: 'Sophia Martinez',
+    stylist: 'Sophia Kim',
     description: 'Glamorous evening makeup look',
+    likes: 987,
   },
   {
     id: '5',
     image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&h=800&fit=crop',
     category: 'nails',
-    stylist: 'Emma Wright',
-    description: 'French tip nail art with gold accents',
+    stylist: 'Nina Patel',
+    description: 'Rose gold chrome with accent nail art',
+    likes: 1543,
   },
   {
     id: '6',
     image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&h=800&fit=crop',
     category: 'hair',
-    stylist: 'Aiden Brooks',
-    description: 'Precision bob cut with soft layers',
+    stylist: 'Bella Rose',
+    description: 'Modern bob with soft layers',
+    likes: 1098,
   },
   {
     id: '7',
     image: 'https://images.unsplash.com/photo-1515688594390-b649af70d282?w=800&h=800&fit=crop',
     category: 'makeup',
-    stylist: 'Sophia Martinez',
+    stylist: 'Sophia Kim',
     description: 'Natural bridal glow',
+    likes: 2341,
   },
   {
     id: '8',
     image: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=800&h=800&fit=crop',
     category: 'color',
-    stylist: 'Marcus Chen',
+    stylist: 'Mia Santos',
     description: 'Vivid rose gold transformation',
+    likes: 3102,
   },
   {
     id: '9',
     image: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=800&h=800&fit=crop',
     category: 'nails',
-    stylist: 'Emma Wright',
-    description: 'Minimalist geometric nail art',
+    stylist: 'Nina Patel',
+    description: 'Minimalist French with geometric art',
+    likes: 876,
   },
   {
     id: '10',
     image: 'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=800&h=800&fit=crop',
     category: 'lashes',
-    stylist: 'Luna Kim',
-    description: 'Volume lash extensions',
+    stylist: 'Jade Chen',
+    description: 'Natural volume lash set',
+    likes: 1654,
   },
   {
     id: '11',
     image: 'https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=800&h=800&fit=crop',
     category: 'hair',
-    stylist: 'Isabella Rose',
+    stylist: 'Olivia Blake',
     description: 'Cascading curls for special occasion',
+    likes: 1432,
   },
   {
     id: '12',
     image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=800&h=800&fit=crop',
     category: 'color',
-    stylist: 'Marcus Chen',
+    stylist: 'Mia Santos',
     description: 'Platinum blonde transformation',
+    likes: 2876,
   },
 ];
 
@@ -527,7 +530,7 @@ export const beforeAfterItems: BeforeAfter[] = [
     before: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&h=800&fit=crop',
     after: 'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&h=800&fit=crop',
     description: 'Complete color transformation from dark brunette to dimensional blonde',
-    stylist: 'Marcus Chen',
+    stylist: 'Mia Santos',
     service: 'Full Highlights + Balayage',
   },
   {
@@ -535,7 +538,7 @@ export const beforeAfterItems: BeforeAfter[] = [
     before: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=800&fit=crop',
     after: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&h=800&fit=crop',
     description: 'Frizzy, damaged hair restored with keratin treatment and fresh color',
-    stylist: 'Isabella Rose',
+    stylist: 'Olivia Blake',
     service: 'Keratin Smoothing + Gloss',
   },
   {
@@ -543,8 +546,16 @@ export const beforeAfterItems: BeforeAfter[] = [
     before: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&h=800&fit=crop',
     after: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&h=800&fit=crop',
     description: 'Everyday look transformed into red carpet glamour',
-    stylist: 'Sophia Martinez',
+    stylist: 'Sophia Kim',
     service: 'Special Occasion Makeup',
+  },
+  {
+    id: '4',
+    before: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&h=800&fit=crop',
+    after: 'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&h=800&fit=crop',
+    description: 'Natural lashes enhanced with volume extensions',
+    stylist: 'Jade Chen',
+    service: 'Volume Lash Extensions',
   },
 ];
 
@@ -556,62 +567,69 @@ export interface Testimonial {
   service: string;
   stylist: string;
   image?: string;
+  verified?: boolean;
 }
 
 export const testimonials: Testimonial[] = [
   {
     id: '1',
-    name: 'Jennifer Adams',
-    text: 'Isabella completely transformed my hair! I came in with years of box dye damage and left with the most beautiful, healthy blonde. The entire experience felt like a spa day. I will never go anywhere else.',
+    name: 'Jessica Martinez',
+    text: 'Olivia completely transformed my hair! I came in with years of box dye damage and left with the most beautiful, healthy blonde. The entire experience felt like a spa day. I have never felt more confident!',
     rating: 5,
-    service: 'Color Correction',
-    stylist: 'Isabella Rose',
+    service: 'Balayage',
+    stylist: 'Olivia Blake',
     image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop',
+    verified: true,
   },
   {
     id: '2',
-    name: 'Michelle Torres',
-    text: "My wedding day makeup was absolutely flawless. Sophia understood exactly what I wanted and created a look that lasted all day and photographed beautifully. I felt like the most beautiful version of myself.",
+    name: 'Amanda Chen',
+    text: 'My wedding day makeup was absolutely flawless. Sophia understood exactly what I wanted and created a look that lasted all day and photographed beautifully. Every photo is stunning!',
     rating: 5,
     service: 'Bridal Makeup',
-    stylist: 'Sophia Martinez',
+    stylist: 'Sophia Kim',
     image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop',
+    verified: true,
   },
   {
     id: '3',
-    name: 'David Park',
-    text: 'Finally found a salon that knows how to work with Asian hair! Marcus gave me the most natural-looking highlights that have gotten so many compliments. Professional, talented, and great attention to detail.',
+    name: 'Taylor Williams',
+    text: 'Jade is a lash artist! My extensions look so natural yet glamorous. I wake up feeling beautiful every day. Best lashes I have ever had.',
     rating: 5,
-    service: 'Highlights',
-    stylist: 'Marcus Chen',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop',
+    service: 'Volume Lash Extensions',
+    stylist: 'Jade Chen',
+    image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&h=200&fit=crop',
+    verified: true,
   },
   {
     id: '4',
-    name: 'Aaliyah Williams',
-    text: "Aiden is a curl whisperer! He understood my hair texture immediately and gave me the best cut I've ever had. My curls have never looked this defined and healthy. Worth every penny!",
+    name: 'Brittany Johnson',
+    text: 'Mia took me from basic brown to the most gorgeous rose gold color. I get compliments everywhere I go! She really listened to what I wanted and made it even better.',
     rating: 5,
-    service: 'Signature Haircut',
-    stylist: 'Aiden Brooks',
-    image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&h=200&fit=crop',
+    service: 'Creative Color',
+    stylist: 'Mia Santos',
+    image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop',
+    verified: true,
   },
   {
     id: '5',
     name: 'Rachel Kim',
-    text: 'My lash extensions from Luna are perfect every time. Natural-looking but glamorous, and they last so well. The application is comfortable and she is so gentle. I recommend her to everyone!',
+    text: 'Nina created the most stunning nail art for my engagement party. She is a true artist! The attention to detail was incredible and they lasted for weeks.',
     rating: 5,
-    service: 'Classic Lash Extensions',
-    stylist: 'Luna Kim',
-    image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop',
+    service: 'Nail Art',
+    stylist: 'Nina Patel',
+    image: 'https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=200&h=200&fit=crop',
+    verified: true,
   },
   {
     id: '6',
-    name: 'Stephanie Cole',
-    text: 'Emma created the most stunning nail art for my engagement party. She is a true artist! The attention to detail was incredible and they lasted for weeks. Cannot wait to go back for my wedding!',
+    name: 'Lauren Davis',
+    text: 'Bella gave me the perfect lived-in bob. She understood my lifestyle and created a cut that looks amazing even when I air dry. Low maintenance but high impact!',
     rating: 5,
-    service: 'Nail Art',
-    stylist: 'Emma Wright',
-    image: 'https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=200&h=200&fit=crop',
+    service: 'Precision Cut',
+    stylist: 'Bella Rose',
+    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop',
+    verified: true,
   },
 ];
 
@@ -619,38 +637,281 @@ export const instagramPosts = [
   {
     id: '1',
     image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&h=400&fit=crop',
-    likes: 234,
+    likes: 2847,
+    comments: 156,
     link: 'https://instagram.com/p/example1',
   },
   {
     id: '2',
     image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&h=400&fit=crop',
-    likes: 456,
+    likes: 3421,
+    comments: 234,
     link: 'https://instagram.com/p/example2',
   },
   {
     id: '3',
     image: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=400&h=400&fit=crop',
-    likes: 321,
+    likes: 1987,
+    comments: 89,
     link: 'https://instagram.com/p/example3',
   },
   {
     id: '4',
     image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&h=400&fit=crop',
-    likes: 198,
+    likes: 2156,
+    comments: 178,
     link: 'https://instagram.com/p/example4',
   },
   {
     id: '5',
     image: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=400&h=400&fit=crop',
-    likes: 567,
+    likes: 4532,
+    comments: 312,
     link: 'https://instagram.com/p/example5',
   },
   {
     id: '6',
     image: 'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=400&h=400&fit=crop',
-    likes: 289,
+    likes: 2789,
+    comments: 145,
     link: 'https://instagram.com/p/example6',
+  },
+];
+
+export interface Product {
+  id: string;
+  name: string;
+  brand: string;
+  description: string;
+  price: string;
+  image: string;
+  category: 'haircare' | 'skincare' | 'styling' | 'tools';
+  bestseller?: boolean;
+}
+
+export const products: Product[] = [
+  {
+    id: '1',
+    name: 'Repair & Restore Shampoo',
+    brand: 'Olaplex',
+    description: 'Bond-building shampoo for damaged hair',
+    price: '$32',
+    image: 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400&h=400&fit=crop',
+    category: 'haircare',
+    bestseller: true,
+  },
+  {
+    id: '2',
+    name: 'Hydrating Hair Mask',
+    brand: 'Moroccanoil',
+    description: 'Deep conditioning treatment with argan oil',
+    price: '$48',
+    image: 'https://images.unsplash.com/photo-1585232351009-aa6c70ccb4c1?w=400&h=400&fit=crop',
+    category: 'haircare',
+  },
+  {
+    id: '3',
+    name: 'Texturizing Spray',
+    brand: 'R+Co',
+    description: 'Dry texturizing spray for lived-in waves',
+    price: '$35',
+    image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=400&fit=crop',
+    category: 'styling',
+    bestseller: true,
+  },
+  {
+    id: '4',
+    name: 'Heat Protectant Spray',
+    brand: 'Bumble and bumble',
+    description: 'Thermal protection up to 450F',
+    price: '$34',
+    image: 'https://images.unsplash.com/photo-1522338242042-2d1c53cf63f3?w=400&h=400&fit=crop',
+    category: 'styling',
+  },
+  {
+    id: '5',
+    name: 'Vitamin C Serum',
+    brand: 'SkinCeuticals',
+    description: 'Brightening antioxidant serum',
+    price: '$182',
+    image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop',
+    category: 'skincare',
+    bestseller: true,
+  },
+  {
+    id: '6',
+    name: 'Professional Curling Iron',
+    brand: 'T3',
+    description: '1.25" barrel with digital temperature control',
+    price: '$165',
+    image: 'https://images.unsplash.com/photo-1522338242042-2d1c53cf63f3?w=400&h=400&fit=crop',
+    category: 'tools',
+  },
+];
+
+export interface Special {
+  id: string;
+  title: string;
+  description: string;
+  discount: string;
+  validUntil: string;
+  image: string;
+  terms?: string;
+  featured?: boolean;
+}
+
+export const specials: Special[] = [
+  {
+    id: '1',
+    title: 'New Client Special',
+    description: 'First-time clients receive 20% off any service',
+    discount: '20% OFF',
+    validUntil: 'Ongoing',
+    image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=400&fit=crop',
+    terms: 'Valid for first visit only. Cannot be combined with other offers.',
+    featured: true,
+  },
+  {
+    id: '2',
+    title: 'Refer a Friend',
+    description: 'Both you and your friend receive $25 off your next service',
+    discount: '$25 OFF',
+    validUntil: 'Ongoing',
+    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&h=400&fit=crop',
+    terms: 'Friend must be a new client. Credit applied after friends visit.',
+  },
+  {
+    id: '3',
+    title: 'Bridal Package',
+    description: 'Complete bridal beauty package: Hair trial + Wedding day hair + Makeup trial + Wedding day makeup',
+    discount: 'SAVE $200',
+    validUntil: '2025',
+    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=400&fit=crop',
+    terms: 'Must book all services together. Deposit required.',
+    featured: true,
+  },
+  {
+    id: '4',
+    title: 'Birthday Glam',
+    description: 'Complimentary blowout during your birthday month',
+    discount: 'FREE',
+    validUntil: 'Your Birthday Month',
+    image: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&h=400&fit=crop',
+    terms: 'Valid ID required. Must be a loyalty member.',
+  },
+];
+
+export interface GiftCard {
+  id: string;
+  amount: number;
+  popular?: boolean;
+}
+
+export const giftCardAmounts: GiftCard[] = [
+  { id: '1', amount: 50 },
+  { id: '2', amount: 100, popular: true },
+  { id: '3', amount: 150 },
+  { id: '4', amount: 200 },
+  { id: '5', amount: 250 },
+  { id: '6', amount: 500 },
+];
+
+export interface BridalPackage {
+  id: string;
+  name: string;
+  description: string;
+  includes: string[];
+  price: string;
+  image: string;
+  popular?: boolean;
+}
+
+export const bridalPackages: BridalPackage[] = [
+  {
+    id: '1',
+    name: 'Bridal Essentials',
+    description: 'Everything you need for your wedding day',
+    includes: [
+      'Hair trial session',
+      'Wedding day hair styling',
+      'Makeup trial session',
+      'Wedding day makeup',
+      'Touch-up kit',
+    ],
+    price: '$695',
+    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=400&fit=crop',
+  },
+  {
+    id: '2',
+    name: 'Bridal Luxe',
+    description: 'The complete bridal beauty experience',
+    includes: [
+      'Everything in Bridal Essentials',
+      'Engagement photo styling',
+      'Rehearsal dinner styling',
+      'Lash extensions full set',
+      'Bridal facial treatment',
+      'Day-of on-location service',
+    ],
+    price: '$1,495',
+    image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&h=400&fit=crop',
+    popular: true,
+  },
+  {
+    id: '3',
+    name: 'Bridal Party Package',
+    description: 'Pricing per person for bridal party members',
+    includes: [
+      'Hair styling',
+      'Makeup application',
+      'Lash application',
+      'Touch-up kit',
+    ],
+    price: '$295/person',
+    image: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&h=400&fit=crop',
+  },
+];
+
+export interface LoyaltyTier {
+  name: string;
+  pointsRequired: number;
+  benefits: string[];
+  color: string;
+}
+
+export const loyaltyTiers: LoyaltyTier[] = [
+  {
+    name: 'Blush',
+    pointsRequired: 0,
+    benefits: [
+      'Earn 1 point per $1 spent',
+      'Birthday blowout',
+      'Early access to specials',
+    ],
+    color: '#fce7f3',
+  },
+  {
+    name: 'Rose',
+    pointsRequired: 500,
+    benefits: [
+      'All Blush benefits',
+      'Earn 1.5 points per $1',
+      '10% off products',
+      'Priority booking',
+    ],
+    color: '#f9a8d4',
+  },
+  {
+    name: 'Gold',
+    pointsRequired: 1500,
+    benefits: [
+      'All Rose benefits',
+      'Earn 2 points per $1',
+      '15% off products',
+      'Complimentary add-on service quarterly',
+      'Exclusive events access',
+    ],
+    color: '#d4af37',
   },
 ];
 
@@ -658,6 +919,7 @@ export const navigation = [
   { name: 'Services', href: '/services' },
   { name: 'Team', href: '/team' },
   { name: 'Gallery', href: '/gallery' },
-  { name: 'About', href: '/about' },
+  { name: 'Specials', href: '/#specials' },
+  { name: 'Gift Cards', href: '/#gift-cards' },
   { name: 'Contact', href: '/contact' },
 ];
