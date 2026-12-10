@@ -33,7 +33,7 @@ export default function StylistDetailPage({ params }: StylistDetailPageProps) {
         <Container>
           <Link
             href="/team"
-            className="inline-flex items-center gap-2 text-charcoal/70 hover:text-noir transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-muted hover:text-foreground transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Team
@@ -57,7 +57,7 @@ export default function StylistDetailPage({ params }: StylistDetailPageProps) {
                 />
               </div>
               {/* Decorative Element */}
-              <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-gradient-to-br from-rose-gold-300 to-primary-400 rounded-2xl -z-10" />
+              <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-gradient-to-br from-accent to-secondary rounded-2xl -z-10" />
             </motion.div>
 
             {/* Content */}
@@ -66,45 +66,45 @@ export default function StylistDetailPage({ params }: StylistDetailPageProps) {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <h1 className="text-4xl md:text-5xl font-serif font-bold text-noir mb-2">
+              <h1 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-2">
                 {stylist.name}
               </h1>
-              <p className="text-xl text-primary-600 font-medium mb-6">{stylist.title}</p>
+              <p className="text-xl text-primary font-medium mb-6">{stylist.title}</p>
 
-              <p className="text-charcoal/70 leading-relaxed mb-8">{stylist.bio}</p>
+              <p className="text-muted leading-relaxed mb-8">{stylist.bio}</p>
 
               {/* Stats */}
               <div className="flex flex-wrap gap-6 mb-8">
                 <div className="flex items-center gap-2">
-                  <div className="w-10 h-10 bg-blush-100 rounded-full flex items-center justify-center">
-                    <Clock className="w-5 h-5 text-primary-600" />
+                  <div className="w-10 h-10 bg-accent rounded-full flex items-center justify-center">
+                    <Clock className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-2xl font-serif font-bold text-noir">
+                    <p className="text-2xl font-serif font-bold text-foreground">
                       {stylist.yearsExperience}+
                     </p>
-                    <p className="text-xs text-charcoal/60">Years Experience</p>
+                    <p className="text-xs text-muted">Years Experience</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-10 h-10 bg-blush-100 rounded-full flex items-center justify-center">
-                    <Star className="w-5 h-5 text-primary-600 fill-primary-600" />
+                  <div className="w-10 h-10 bg-accent rounded-full flex items-center justify-center">
+                    <Star className="w-5 h-5 text-primary fill-primary" />
                   </div>
                   <div>
-                    <p className="text-2xl font-serif font-bold text-noir">5.0</p>
-                    <p className="text-xs text-charcoal/60">Average Rating</p>
+                    <p className="text-2xl font-serif font-bold text-foreground">5.0</p>
+                    <p className="text-xs text-muted">Average Rating</p>
                   </div>
                 </div>
               </div>
 
               {/* Specialties */}
               <div className="mb-8">
-                <h3 className="text-sm font-medium text-charcoal/60 mb-3">Specialties</h3>
+                <h3 className="text-sm font-medium text-muted mb-3">Specialties</h3>
                 <div className="flex flex-wrap gap-2">
                   {stylist.specialties.map((specialty) => (
                     <span
                       key={specialty}
-                      className="px-4 py-2 bg-white rounded-full text-sm font-medium text-noir shadow-sm"
+                      className="px-4 py-2 bg-white rounded-full text-sm font-medium text-foreground shadow-sm"
                     >
                       {specialty}
                     </span>
@@ -115,20 +115,20 @@ export default function StylistDetailPage({ params }: StylistDetailPageProps) {
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/book">
-                  <Button variant="rose" size="lg" className="group">
+                  <Button variant="primary" size="lg" className="group">
                     Book with {stylist.name.split(' ')[0]}
                     <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </Link>
                 {stylist.instagram && (
                   <a
-                    href={`https://instagram.com/${stylist.instagram.replace('@', '')}`}
+                    href={siteConfig.social.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <Button variant="outline" size="lg">
                       <Instagram className="w-5 h-5 mr-2" />
-                      {stylist.instagram}
+                      {siteConfig.instagramHandle}
                     </Button>
                   </a>
                 )}
@@ -147,10 +147,10 @@ export default function StylistDetailPage({ params }: StylistDetailPageProps) {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-noir mb-4">
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
               Portfolio
             </h2>
-            <p className="text-charcoal/70">A selection of {stylist.name}&apos;s recent work</p>
+            <p className="text-muted">A selection of {stylist.name}&apos;s recent work</p>
           </motion.div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -177,7 +177,7 @@ export default function StylistDetailPage({ params }: StylistDetailPageProps) {
       </section>
 
       {/* Meet More Stylists */}
-      <section className="py-20 bg-cream">
+      <section className="py-20 bg-background">
         <Container>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -185,7 +185,7 @@ export default function StylistDetailPage({ params }: StylistDetailPageProps) {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-noir mb-4">
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
               Meet More Artists
             </h2>
           </motion.div>
@@ -208,10 +208,10 @@ export default function StylistDetailPage({ params }: StylistDetailPageProps) {
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <h3 className="text-lg font-serif font-semibold text-noir group-hover:text-primary-600 transition-colors">
+                  <h3 className="text-lg font-serif font-semibold text-foreground group-hover:text-primary transition-colors">
                     {otherStylist.name}
                   </h3>
-                  <p className="text-sm text-charcoal/60">{otherStylist.title}</p>
+                  <p className="text-sm text-muted">{otherStylist.title}</p>
                 </Link>
               </motion.div>
             ))}
@@ -234,18 +234,22 @@ export default function StylistDetailPage({ params }: StylistDetailPageProps) {
       </section>
 
       {/* Booking CTA */}
-      <section className="py-20 bg-gradient-to-r from-noir via-charcoal to-noir text-white">
+      <section className="py-20 bg-gradient-to-r from-primary-hover via-primary to-primary-hover text-background">
         <Container>
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4">
               Ready to Book?
             </h2>
-            <p className="text-white/70 mb-8">
+            <p className="text-mist mb-8">
               Schedule your appointment with {stylist.name} and experience the Luxe difference.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Link href="/book">
-                <Button variant="rose" size="lg">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  className="!bg-background !text-primary hover:!bg-accent"
+                >
                   Book Online
                 </Button>
               </Link>
@@ -253,7 +257,7 @@ export default function StylistDetailPage({ params }: StylistDetailPageProps) {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-white/30 text-white hover:bg-white hover:text-noir"
+                  className="!border-white/30 !text-white hover:!bg-white hover:!text-primary"
                 >
                   Call {siteConfig.phone}
                 </Button>

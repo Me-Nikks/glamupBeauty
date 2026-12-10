@@ -61,25 +61,25 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-noir/80 via-noir/60 to-noir/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/60 to-primary/40" />
         </div>
 
         <Container className="relative z-10">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-mist hover:text-background transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Services
           </Link>
 
           <div className="max-w-2xl">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-background mb-6">
               {category.name}
             </h1>
-            <p className="text-lg text-white/80 mb-8">{category.description}</p>
+            <p className="text-lg text-mist mb-8">{category.description}</p>
             <Link href="/book">
-              <Button variant="rose" size="lg" className="group">
+              <Button variant="primary" size="lg" className="group">
                 Book {category.name}
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
@@ -89,12 +89,12 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
       </section>
 
       {/* Service List */}
-      <section className="py-20 bg-cream">
+      <section className="py-20 bg-background">
         <Container>
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Main Content */}
             <div className="lg:col-span-2">
-              <h2 className="text-2xl font-serif font-bold text-noir mb-8">
+              <h2 className="text-2xl font-serif font-bold text-foreground mb-8">
                 {category.name} Menu
               </h2>
 
@@ -109,16 +109,16 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                     <div className="p-6">
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div className="flex-grow">
-                          <h3 className="text-lg font-serif font-semibold text-noir">
+                          <h3 className="text-lg font-serif font-semibold text-foreground">
                             {service.name}
                           </h3>
-                          <p className="text-charcoal/60 mt-1">{service.description}</p>
+                          <p className="text-muted mt-1">{service.description}</p>
                         </div>
                         <div className="text-right flex-shrink-0">
-                          <p className="text-2xl font-serif font-bold text-primary-600">
+                          <p className="text-2xl font-serif font-bold text-primary">
                             {service.price}
                           </p>
-                          <p className="flex items-center gap-1 text-sm text-charcoal/60 mt-1">
+                          <p className="flex items-center gap-1 text-sm text-muted mt-1">
                             <Clock className="w-4 h-4" />
                             {service.duration}
                           </p>
@@ -130,8 +130,8 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
               </div>
 
               {/* Pricing Note */}
-              <div className="mt-8 p-6 bg-blush-50 rounded-xl">
-                <p className="text-sm text-charcoal/70">
+              <div className="mt-8 p-6 bg-accent rounded-xl">
+                <p className="text-sm text-muted">
                   <strong>Please note:</strong> Prices may vary based on hair length, density,
                   and desired result. A consultation is recommended for color corrections and
                   major transformations. Prices shown are starting prices.
@@ -143,7 +143,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
             <div className="lg:col-span-1 space-y-8">
               {/* Related Stylists */}
               <Card variant="bordered" padding="lg">
-                <h3 className="text-lg font-serif font-semibold text-noir mb-4">
+                <h3 className="text-lg font-serif font-semibold text-foreground mb-4">
                   Meet Our Specialists
                 </h3>
                 <div className="space-y-4">
@@ -162,16 +162,16 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                         />
                       </div>
                       <div>
-                        <p className="font-medium text-noir group-hover:text-primary-600 transition-colors">
+                        <p className="font-medium text-foreground group-hover:text-primary transition-colors">
                           {stylist.name}
                         </p>
-                        <p className="text-sm text-charcoal/60">{stylist.title}</p>
+                        <p className="text-sm text-muted">{stylist.title}</p>
                       </div>
                     </Link>
                   ))}
                 </div>
                 <Link href="/team" className="block mt-4">
-                  <Button variant="ghost" fullWidth className="text-primary-600">
+                  <Button variant="ghost" fullWidth className="text-primary">
                     View Full Team
                     <ArrowRight className="ml-2 w-4 h-4" />
                   </Button>
@@ -179,30 +179,30 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
               </Card>
 
               {/* Book Now Card */}
-              <Card className="bg-gradient-to-br from-primary-500 to-rose-gold-500 text-white" padding="lg">
+              <Card className="bg-gradient-to-br from-primary-hover to-primary text-background" padding="lg">
                 <h3 className="text-lg font-serif font-semibold mb-2">
                   Ready to Book?
                 </h3>
-                <p className="text-white/80 text-sm mb-4">
+                <p className="text-mist text-sm mb-4">
                   Schedule your {category.name.toLowerCase()} appointment today.
                 </p>
                 <Link href="/book">
                   <Button
                     variant="secondary"
                     fullWidth
-                    className="bg-white text-primary-600 hover:bg-cream"
+                    className="bg-white text-primary hover:bg-background"
                   >
                     Book Now
                   </Button>
                 </Link>
-                <p className="text-center text-white/70 text-sm mt-3">
+                <p className="text-center text-mist text-sm mt-3">
                   or call {siteConfig.phone}
                 </p>
               </Card>
 
               {/* Other Services */}
               <Card variant="bordered" padding="lg">
-                <h3 className="text-lg font-serif font-semibold text-noir mb-4">
+                <h3 className="text-lg font-serif font-semibold text-foreground mb-4">
                   Explore More Services
                 </h3>
                 <div className="space-y-3">
@@ -210,12 +210,12 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                     <Link
                       key={cat.slug}
                       href={`/services/${cat.slug}`}
-                      className="flex items-center justify-between py-2 border-b border-blush-100 last:border-0 group"
+                      className="flex items-center justify-between py-2 border-b border-border last:border-0 group"
                     >
-                      <span className="text-charcoal group-hover:text-primary-600 transition-colors">
+                      <span className="text-muted group-hover:text-primary transition-colors">
                         {cat.name}
                       </span>
-                      <ArrowRight className="w-4 h-4 text-charcoal/30 group-hover:text-primary-500 transition-colors" />
+                      <ArrowRight className="w-4 h-4 text-muted group-hover:text-primary transition-colors" />
                     </Link>
                   ))}
                 </div>

@@ -2,8 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Poppins:wght@300;400;500;600;700&display=swap');
+:root {
+  --background: #F7F8F6;
+  --foreground: #1E2421;
+  --primary: #2C4A3E;
+  --primary-hover: #1F352C;
+  --secondary: #76887D;
+  --muted: #526058;
+  --accent: #EBF0EC;
+  --border: #E2E8E4;
+  --mist: #C8D3CD;
+}
 
 @layer base {
   html {
@@ -11,11 +20,62 @@
   }
 
   body {
-    @apply font-sans text-charcoal bg-cream antialiased;
+    @apply font-sans text-foreground bg-background antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-wide;
+    @apply font-serif tracking-wide;
+  }
+}
+
+@keyframes brand-glint {
+  0%, 78%, 100% {
+    background-position: 100% center;
+  }
+  90% {
+    background-position: 0% center;
+  }
+}
+
+@keyframes cta-glow {
+  0%, 100% {
+    box-shadow: 0 6px 18px rgba(44, 74, 62, 0.14);
+  }
+  50% {
+    box-shadow: 0 8px 26px rgba(44, 74, 62, 0.28);
+  }
+}
+
+.cta-glow {
+  animation: cta-glow 3.8s ease-in-out infinite;
+}
+
+.brand-wordmark {
+  display: inline-block;
+  color: #1E2421;
+  background-image: linear-gradient(
+    110deg,
+    #1E2421 0%,
+    #1E2421 40%,
+    #76887D 50%,
+    #1E2421 60%,
+    #1E2421 100%
+  );
+  background-size: 220% 100%;
+  background-position: 100% center;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: brand-glint 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -27,21 +87,21 @@
 
   .link-underline::after {
     content: '';
-    @apply absolute left-0 bottom-0 w-0 h-0.5 bg-rose-800 transition-all duration-300;
+    @apply absolute left-0 bottom-0 w-0 h-0.5 bg-primary transition-all duration-300;
   }
 
   .link-underline:hover::after {
     @apply w-full;
   }
 
-  /* Glamorous gradient text */
+  /* Organic sage gradient text */
   .text-gradient-glamour {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-blush-400 via-rose-600 to-gold-500;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent via-primary to-secondary;
   }
 
-  /* Gold shimmer text */
-  .text-gradient-gold {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-400 via-gold-500 to-gold-400;
+  /* Sage accent text */
+  .text-gradient-sage {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-primary;
   }
 
   /* Shimmer effect */
@@ -49,20 +109,20 @@
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(212, 175, 55, 0.3),
+      rgba(118, 136, 125, 0.25),
       transparent
     );
     background-size: 200% 100%;
     animation: shimmer 2s linear infinite;
   }
 
-  /* Glass morphism - feminine version */
+  /* Frosted surfaces */
   .glass {
-    @apply bg-white/80 backdrop-blur-md border border-blush-100/50;
+    @apply bg-white/80 backdrop-blur-md border border-border;
   }
 
   .glass-dark {
-    @apply bg-noir/80 backdrop-blur-md border border-white/10;
+    @apply bg-foreground/80 backdrop-blur-md border border-white/10;
   }
 
   /* Elegant card hover */
@@ -70,9 +130,9 @@
     @apply transition-all duration-500 hover:shadow-card-hover hover:-translate-y-2;
   }
 
-  /* Gold accent border */
-  .border-gold-gradient {
-    border-image: linear-gradient(135deg, #d4af37 0%, #f0d78c 50%, #d4af37 100%) 1;
+  /* Sage accent border */
+  .border-sage-gradient {
+    border-image: linear-gradient(135deg, #2C4A3E 0%, #76887D 50%, #2C4A3E 100%) 1;
   }
 
   /* Luxury button glow */
@@ -86,9 +146,9 @@
     animation: glow 3s ease-in-out infinite;
   }
 
-  /* Section divider - rose to gold */
+  /* Section divider */
   .section-divider {
-    @apply w-32 h-1 bg-gradient-to-r from-blush-300 via-rose-600 to-gold-500 mx-auto rounded-full;
+    @apply w-32 h-1 bg-gradient-to-r from-accent via-primary to-accent mx-auto rounded-full;
   }
 
   /* Instagram-style card */
@@ -101,33 +161,33 @@
   }
 
   /* Premium badge */
-  .badge-gold {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gradient-gold text-noir;
+  .badge-sage {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gradient-sage text-white;
   }
 
-  /* Feminine button */
-  .btn-blush {
-    @apply bg-blush-100 text-rose-800 hover:bg-blush-200 transition-all duration-300;
+  /* Soft accent button */
+  .btn-soft {
+    @apply bg-accent text-primary hover:bg-border transition-all duration-300;
   }
 
-  /* Rose button */
-  .btn-rose {
-    @apply bg-rose-800 text-white hover:bg-rose-900 transition-all duration-300 shadow-glow-rose;
+  /* Primary button */
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-hover transition-all duration-300 shadow-glow-primary;
   }
 
-  /* Gold accent button */
-  .btn-gold {
-    @apply bg-gradient-gold text-noir font-semibold hover:shadow-glow-gold transition-all duration-300;
+  /* Sage accent button */
+  .btn-sage {
+    @apply bg-gradient-sage text-white font-semibold hover:shadow-glow-sage-strong transition-all duration-300;
   }
 
   /* Elegant blockquote */
   .blockquote-elegant {
-    @apply relative pl-6 border-l-4 border-rose-300 italic;
+    @apply relative pl-6 border-l-4 border-border italic;
   }
 
   .blockquote-elegant::before {
     content: '"';
-    @apply absolute -top-4 -left-2 text-6xl text-blush-200 font-display;
+    @apply absolute -top-4 -left-2 text-6xl text-accent font-display;
   }
 
   /* Service category card */
@@ -141,7 +201,7 @@
 
   .service-card::after {
     content: '';
-    @apply absolute inset-0 bg-gradient-to-t from-noir/60 via-noir/20 to-transparent opacity-0 transition-opacity duration-300;
+    @apply absolute inset-0 bg-gradient-to-t from-primary via-primary to-transparent opacity-0 transition-opacity duration-300;
   }
 
   .service-card:hover::after {
@@ -154,7 +214,7 @@
   }
 
   .stylist-card:hover {
-    @apply shadow-glow-pink;
+    @apply shadow-glow-sage;
   }
 
   /* Instagram feed style */
@@ -168,7 +228,7 @@
 
   .insta-item::after {
     content: '';
-    @apply absolute inset-0 bg-gradient-to-t from-noir/70 via-transparent to-transparent opacity-0 transition-opacity duration-300;
+    @apply absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent opacity-0 transition-opacity duration-300;
   }
 
   .insta-item:hover::after {
@@ -179,21 +239,21 @@
 @layer utilities {
   /* Text shadow for hero text */
   .text-shadow-soft {
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-shadow: 0 2px 10px rgba(30, 36, 33, 0.1);
   }
 
   .text-shadow-dark {
-    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 2px 20px rgba(30, 36, 33, 0.3);
   }
 
   .text-shadow-glow {
-    text-shadow: 0 0 30px rgba(252, 231, 243, 0.5);
+    text-shadow: 0 0 30px rgba(118, 136, 125, 0.25);
   }
 
-  /* Custom scrollbar - feminine */
+  /* Custom scrollbar */
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: theme('colors.blush.300') transparent;
+    scrollbar-color: #76887D transparent;
   }
 
   .scrollbar-thin::-webkit-scrollbar {
@@ -206,11 +266,11 @@
   }
 
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    @apply bg-blush-300 rounded-full;
+    @apply bg-accent rounded-full;
   }
 
   .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    @apply bg-rose-400;
+    @apply bg-secondary;
   }
 
   /* Hide scrollbar */
@@ -262,20 +322,20 @@
 
   /* Soft focus ring */
   .focus-ring-soft {
-    @apply focus:outline-none focus:ring-2 focus:ring-blush-300 focus:ring-offset-2;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
   }
 
   /* Gradient borders */
-  .border-gradient-blush {
+  .border-gradient-sage {
     border: 2px solid transparent;
     background: linear-gradient(white, white) padding-box,
-                linear-gradient(135deg, #fce7f3, #9f1239) border-box;
+                linear-gradient(135deg, #EBF0EC, #2C4A3E) border-box;
   }
 
-  .border-gradient-gold {
+  .border-gradient-sage-dark {
     border: 2px solid transparent;
     background: linear-gradient(white, white) padding-box,
-                linear-gradient(135deg, #d4af37, #f0d78c, #d4af37) border-box;
+                linear-gradient(135deg, #2C4A3E, #76887D, #2C4A3E) border-box;
   }
 }
 
@@ -329,12 +389,12 @@
 
 /* Selection color */
 ::selection {
-  @apply bg-blush-200 text-noir;
+  @apply bg-accent text-foreground;
 }
 
 /* Focus visible for accessibility */
 :focus-visible {
-  @apply outline-none ring-2 ring-rose-500 ring-offset-2;
+  @apply outline-none ring-2 ring-primary ring-offset-2;
 }
 
 /* Smooth image loading */
@@ -359,7 +419,7 @@ img[data-loaded="true"] {
 
 /* Custom cursor for interactive elements */
 .cursor-fancy {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='8' fill='%23fce7f3' stroke='%239f1239' stroke-width='2'/%3E%3C/svg%3E") 16 16, pointer;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='8' fill='%23EBF0EC' stroke='%232C4A3E' stroke-width='2'/%3E%3C/svg%3E") 16 16, pointer;
 }
 
 /* ===== Beauty/Salon Animations ===== */
@@ -388,8 +448,8 @@ img[data-loaded="true"] {
   to { clip-path: inset(0 0 0 0); }
 }
 
-/* Blush glow */
-@keyframes blushGlow {
+/* Sage glow */
+@keyframes sageGlow {
   0%, 100% { filter: brightness(1) saturate(1); }
   50% { filter: brightness(1.1) saturate(1.2); }
 }
@@ -402,7 +462,7 @@ img[data-loaded="true"] {
   animation: mirrorShine 2s linear infinite;
 }
 .animate-lipstick { animation: lipstickSwipe 0.8s ease-out forwards; }
-.animate-blush { animation: blushGlow 3s ease-in-out infinite; }
+.animate-sage-glow { animation: sageGlow 3s ease-in-out infinite; }
 
 /* Service card */
 .beauty-service-card {
@@ -410,7 +470,7 @@ img[data-loaded="true"] {
 }
 .beauty-service-card:hover {
   transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(159, 18, 57, 0.15);
+  box-shadow: 0 20px 40px rgba(44, 74, 62, 0.15);
 }
 
 /* Stylist card - enhanced */

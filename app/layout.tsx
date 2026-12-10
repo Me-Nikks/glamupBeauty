@@ -1,21 +1,22 @@
 import type { Metadata } from 'next';
-import { Italiana, Poppins } from 'next/font/google';
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { siteConfig } from '@/lib/config';
 import './globals.css';
 
-const italiana = Italiana({
+const headingFont = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: '400',
-  variable: '--font-italiana',
+  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-heading',
   display: 'swap',
 });
 
-const poppins = Poppins({
+const bodyFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-poppins',
+  weight: ['400', '500', '600'],
+  variable: '--font-body',
   display: 'swap',
 });
 
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     'makeup artist',
     'bridal beauty',
     'hair color',
-    'Los Angeles salon',
+    'Tumakuru salon',
     'luxury beauty',
     'Instagram-worthy hair',
     'aesthetics studio',
@@ -75,7 +76,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${italiana.variable} ${poppins.variable}`}>
+    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`}>
       <body className="font-sans antialiased">
         <Navbar />
         <main className="min-h-screen">{children}</main>

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Instagram, ArrowRight, Calendar, Sparkles } from 'lucide-react';
 import { Container } from '@/components/ui/container';
 import { Button } from '@/components/ui/button';
-import { stylists, Stylist } from '@/lib/config';
+import { siteConfig, stylists, Stylist } from '@/lib/config';
 
 interface StylistsGridProps {
   showAll?: boolean;
@@ -26,14 +26,14 @@ export function StylistsGrid({ showAll = false, limit = 4 }: StylistsGridProps) 
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block text-sm tracking-[0.3em] uppercase text-rose-700 font-medium mb-4">
+          <span className="inline-block text-sm tracking-[0.3em] uppercase text-primary font-medium mb-4">
             Meet The Artists
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-noir mb-6">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-foreground mb-6">
             Our Talented Team
           </h2>
           <div className="section-divider mb-6" />
-          <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
+          <p className="text-lg text-muted max-w-2xl mx-auto">
             Each member of our team brings unique expertise and a shared passion for
             creating beautiful, confidence-boosting transformations.
           </p>
@@ -87,27 +87,27 @@ function StylistCard({ stylist, index }: { stylist: Stylist; index: number }) {
           />
 
           {/* Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-noir/80 via-noir/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
           {/* Featured Badge */}
           {stylist.featured && (
             <div className="absolute top-4 left-4">
-              <div className="bg-gradient-to-r from-gold-400 to-gold-500 px-3 py-1 rounded-full flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-noir" />
-                <span className="text-xs font-semibold text-noir">Featured Artist</span>
+              <div className="bg-gradient-to-r from-accent to-accent px-3 py-1 rounded-full flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-foreground" />
+                <span className="text-xs font-semibold text-foreground">Featured Artist</span>
               </div>
             </div>
           )}
 
           {/* Instagram Link */}
           <a
-            href={`https://instagram.com/${stylist.instagram.replace('@', '')}`}
+            href={siteConfig.social.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute top-4 right-4 p-2 bg-white/90 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-rose-100"
+            className="absolute top-4 right-4 p-2 bg-white/90 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-accent"
             onClick={(e) => e.stopPropagation()}
           >
-            <Instagram className="w-5 h-5 text-rose-700" />
+            <Instagram className="w-5 h-5 text-primary" />
           </a>
 
           {/* Hover Content */}
@@ -125,7 +125,7 @@ function StylistCard({ stylist, index }: { stylist: Stylist; index: number }) {
             </div>
 
             {/* Experience */}
-            <p className="text-white/80 text-sm">
+            <p className="text-mist text-sm">
               {stylist.yearsExperience}+ years experience
             </p>
           </div>
@@ -134,26 +134,26 @@ function StylistCard({ stylist, index }: { stylist: Stylist; index: number }) {
         {/* Info Section */}
         <div className="p-6">
           <div className="mb-4">
-            <h3 className="text-xl font-display text-noir group-hover:text-rose-700 transition-colors">
+            <h3 className="text-xl font-display text-foreground group-hover:text-primary transition-colors">
               {stylist.name}
             </h3>
-            <p className="text-sm text-charcoal/60">{stylist.title}</p>
+            <p className="text-sm text-muted">{stylist.title}</p>
           </div>
 
           {/* Instagram Handle */}
           <a
-            href={`https://instagram.com/${stylist.instagram.replace('@', '')}`}
+            href={siteConfig.social.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm text-charcoal/60 hover:text-rose-700 transition-colors mb-4"
+            className="flex items-center gap-2 text-sm text-muted hover:text-primary transition-colors mb-4"
           >
             <Instagram className="w-4 h-4" />
-            <span>{stylist.instagram}</span>
+            <span>{siteConfig.instagramHandle}</span>
           </a>
 
           {/* Book Button */}
           <Link href={`/book?stylist=${stylist.slug}`}>
-            <Button variant="blush" fullWidth className="group/btn">
+            <Button variant="secondary" fullWidth className="group/btn">
               <Calendar className="w-4 h-4 mr-2" />
               Book with {stylist.name.split(' ')[0]}
               <ArrowRight className="ml-2 w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
@@ -179,10 +179,10 @@ export function FeaturedStylists() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block text-sm tracking-[0.3em] uppercase text-rose-700 font-medium mb-4">
+          <span className="inline-block text-sm tracking-[0.3em] uppercase text-primary font-medium mb-4">
             Featured Artists
           </span>
-          <h2 className="text-4xl md:text-5xl font-display text-noir mb-6">
+          <h2 className="text-4xl md:text-5xl font-display text-foreground mb-6">
             Meet Our Founders
           </h2>
           <div className="section-divider" />
@@ -211,16 +211,16 @@ export function FeaturedStylists() {
 
               {/* Info */}
               <div className="flex-grow">
-                <h3 className="text-2xl font-display text-noir mb-1">{stylist.name}</h3>
-                <p className="text-rose-700 font-medium mb-3">{stylist.title}</p>
-                <p className="text-charcoal/70 text-sm mb-4 line-clamp-3">{stylist.bio}</p>
+                <h3 className="text-2xl font-display text-foreground mb-1">{stylist.name}</h3>
+                <p className="text-primary font-medium mb-3">{stylist.title}</p>
+                <p className="text-muted text-sm mb-4 line-clamp-3">{stylist.bio}</p>
 
                 {/* Specialties */}
                 <div className="flex flex-wrap gap-2 mb-4">
                   {stylist.specialties.slice(0, 3).map((specialty) => (
                     <span
                       key={specialty}
-                      className="px-3 py-1 bg-blush-100 text-rose-700 rounded-full text-xs font-medium"
+                      className="px-3 py-1 bg-accent text-primary rounded-full text-xs font-medium"
                     >
                       {specialty}
                     </span>
@@ -230,10 +230,10 @@ export function FeaturedStylists() {
                 {/* Links */}
                 <div className="flex gap-3">
                   <a
-                    href={`https://instagram.com/${stylist.instagram.replace('@', '')}`}
+                    href={siteConfig.social.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-sm text-charcoal/60 hover:text-rose-700 transition-colors"
+                    className="flex items-center gap-1 text-sm text-muted hover:text-primary transition-colors"
                   >
                     <Instagram className="w-4 h-4" />
                     {stylist.instagram}

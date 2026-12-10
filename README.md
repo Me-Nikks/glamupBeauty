@@ -4,12 +4,12 @@ A glamorous, elegant Next.js 15 website template designed for hair salons, nail 
 
 ## Demo Business: Luxe Beauty Lounge
 
-This template comes pre-configured with demo content for "Luxe Beauty Lounge" - a luxury beauty salon based in Beverly Hills, CA. All content is easily customizable through the configuration file.
+This project is configured for Glamup Beauty, a beauty salon in Tumakuru, Karnataka, India. Salon contact details, service menus, and social links can be customized in the configuration file.
 
 ## Features
 
 - **Modern Stack**: Next.js 15 App Router, React 19, TypeScript
-- **Elegant Design**: Rose gold, blush pink, black, and white color palette
+- **Elegant Design**: Deep sage, pale sage, alabaster, and charcoal color palette
 - **Responsive**: Fully responsive design for all screen sizes
 - **Animated**: Smooth animations powered by Framer Motion
 - **SEO Ready**: Optimized metadata and semantic HTML
@@ -93,20 +93,15 @@ export const siteConfig = {
 
 ### Color Palette
 
-The color scheme is defined in `tailwind.config.ts`. The template uses:
-
-- **Primary**: Rose/Pink tones (`primary-50` to `primary-950`)
-- **Rose Gold**: Accent color (`rose-gold-50` to `rose-gold-950`)
-- **Blush**: Soft pink (`blush-50` to `blush-950`)
-- **Neutrals**: `cream`, `champagne`, `charcoal`, `noir`
+The color scheme is defined in `tailwind.config.ts`. The template uses a deep sage primary (`#2C4A3E`), soft sage secondary (`#76887D`), pale sage accent (`#EBF0EC`), alabaster background (`#F7F8F6`), and charcoal text (`#1E2421`).
 
 To change colors, update the `colors` object in the Tailwind config.
 
 ### Fonts
 
 The template uses Google Fonts:
-- **Playfair Display** - Headings (serif)
-- **Lato** - Body text (sans-serif)
+- **Cormorant Garamond** - Headings (serif)
+- **Plus Jakarta Sans** - Body text (sans-serif)
 
 Fonts are configured in `app/layout.tsx` using Next.js font optimization.
 

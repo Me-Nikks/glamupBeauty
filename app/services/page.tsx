@@ -16,13 +16,13 @@ export default function ServicesPage() {
       <section className="pt-32 pb-16 bg-gradient-glamour">
         <Container>
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-sm tracking-[0.3em] uppercase text-primary-600 font-medium">
+            <span className="text-sm tracking-[0.3em] uppercase text-primary font-medium">
               Our Expertise
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-noir mt-4 mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-foreground mt-4 mb-6">
               Services & Pricing
             </h1>
-            <p className="text-lg text-charcoal/70">
+            <p className="text-lg text-muted">
               Discover our comprehensive menu of luxury beauty services. Each treatment
               is designed to enhance your natural beauty and leave you feeling refreshed
               and confident.

@@ -22,14 +22,14 @@ export function SpecialsSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block text-sm tracking-[0.3em] uppercase text-rose-700 font-medium mb-4">
+          <span className="inline-block text-sm tracking-[0.3em] uppercase text-primary font-medium mb-4">
             Special Offers
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-noir mb-6">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-foreground mb-6">
             Current Promotions
           </h2>
           <div className="section-divider mb-6" />
-          <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
+          <p className="text-lg text-muted max-w-2xl mx-auto">
             Take advantage of our exclusive offers and treat yourself to the
             luxury beauty experience you deserve.
           </p>
@@ -57,7 +57,7 @@ export function SpecialsSection() {
           className="text-center mt-12"
         >
           <Link href="/book">
-            <Button variant="rose" size="lg" className="group">
+            <Button variant="primary" size="lg" className="group">
               Book & Save
               <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
@@ -86,11 +86,11 @@ function FeaturedSpecialCard({ special, index }: { special: Special; index: numb
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-noir/40 to-transparent md:bg-none" />
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/40 to-transparent md:bg-none" />
 
             {/* Discount Badge */}
             <div className="absolute top-4 left-4 md:hidden">
-              <div className="bg-rose-700 text-white px-4 py-2 rounded-full font-semibold">
+              <div className="bg-primary text-white px-4 py-2 rounded-full font-semibold">
                 {special.discount}
               </div>
             </div>
@@ -99,26 +99,26 @@ function FeaturedSpecialCard({ special, index }: { special: Special; index: numb
           {/* Content */}
           <div className="p-8 flex flex-col justify-center">
             {/* Discount Badge - Desktop */}
-            <div className="hidden md:inline-flex items-center gap-2 bg-rose-100 text-rose-700 px-4 py-2 rounded-full self-start mb-4">
+            <div className="hidden md:inline-flex items-center gap-2 bg-accent text-primary px-4 py-2 rounded-full self-start mb-4">
               <Sparkles className="w-4 h-4" />
               <span className="font-semibold">{special.discount}</span>
             </div>
 
-            <h3 className="text-2xl font-display text-noir mb-3">{special.title}</h3>
-            <p className="text-charcoal/70 mb-4">{special.description}</p>
+            <h3 className="text-2xl font-display text-foreground mb-3">{special.title}</h3>
+            <p className="text-muted mb-4">{special.description}</p>
 
             {special.terms && (
-              <p className="text-xs text-charcoal/50 mb-4">*{special.terms}</p>
+              <p className="text-xs text-muted mb-4">*{special.terms}</p>
             )}
 
             <div className="flex items-center gap-4">
               <Link href="/book">
-                <Button variant="rose" className="group/btn">
+                <Button variant="primary" className="group/btn">
                   Claim Offer
                   <ArrowRight className="ml-2 w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                 </Button>
               </Link>
-              <span className="text-sm text-charcoal/50">
+              <span className="text-sm text-muted">
                 Valid: {special.validUntil}
               </span>
             </div>
@@ -146,11 +146,11 @@ function SpecialCard({ special, index }: { special: Special; index: number }) {
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-noir/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent" />
 
           {/* Discount */}
           <div className="absolute bottom-4 left-4">
-            <span className="bg-white px-3 py-1 rounded-full text-sm font-semibold text-rose-700">
+            <span className="bg-white px-3 py-1 rounded-full text-sm font-semibold text-primary">
               {special.discount}
             </span>
           </div>
@@ -158,13 +158,13 @@ function SpecialCard({ special, index }: { special: Special; index: number }) {
 
         {/* Content */}
         <div className="p-5 flex flex-col flex-grow">
-          <h3 className="text-lg font-display text-noir mb-2">{special.title}</h3>
-          <p className="text-sm text-charcoal/70 mb-3 flex-grow line-clamp-2">
+          <h3 className="text-lg font-display text-foreground mb-2">{special.title}</h3>
+          <p className="text-sm text-muted mb-3 flex-grow line-clamp-2">
             {special.description}
           </p>
           <div className="flex items-center justify-between">
-            <span className="text-xs text-charcoal/50">{special.validUntil}</span>
-            <Link href="/book" className="text-rose-700 hover:text-rose-800 transition-colors">
+            <span className="text-xs text-muted">{special.validUntil}</span>
+            <Link href="/book" className="text-primary hover:text-primary transition-colors">
               <ArrowRight className="w-5 h-5" />
             </Link>
           </div>

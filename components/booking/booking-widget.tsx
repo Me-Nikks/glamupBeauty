@@ -79,7 +79,7 @@ export function BookingWidget() {
   };
 
   return (
-    <section className="py-24 lg:py-32 bg-blush-50">
+    <section className="py-24 lg:py-32 bg-accent">
       <Container size="md">
         {/* Section Header */}
         <motion.div
@@ -88,14 +88,14 @@ export function BookingWidget() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <span className="inline-block text-sm tracking-[0.3em] uppercase text-rose-700 font-medium mb-4">
+          <span className="inline-block text-sm tracking-[0.3em] uppercase text-primary font-medium mb-4">
             Book Your Visit
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-noir mb-6">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-foreground mb-6">
             Schedule an Appointment
           </h2>
           <div className="section-divider mb-6" />
-          <p className="text-lg text-charcoal/70 max-w-xl mx-auto">
+          <p className="text-lg text-muted max-w-xl mx-auto">
             Choose your service, select your preferred stylist, and pick a time that works for you.
           </p>
         </motion.div>
@@ -119,10 +119,10 @@ export function BookingWidget() {
                     <div
                       className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
                         isActive
-                          ? 'bg-rose-700 text-white shadow-lg shadow-rose-700/30'
+                          ? 'bg-primary text-white shadow-lg shadow-primary/30'
                           : isCompleted
-                          ? 'bg-rose-700 text-white'
-                          : 'bg-white text-charcoal/40 border-2 border-blush-200'
+                          ? 'bg-primary text-white'
+                          : 'bg-white text-muted border-2 border-border'
                       }`}
                     >
                       {isCompleted ? (
@@ -133,7 +133,7 @@ export function BookingWidget() {
                     </div>
                     <span
                       className={`mt-2 text-xs font-medium hidden sm:block ${
-                        isActive || isCompleted ? 'text-noir' : 'text-charcoal/40'
+                        isActive || isCompleted ? 'text-foreground' : 'text-muted'
                       }`}
                     >
                       {step.label}
@@ -142,7 +142,7 @@ export function BookingWidget() {
                   {index < steps.length - 1 && (
                     <div
                       className={`absolute top-6 left-1/2 w-full h-0.5 transition-colors duration-300 ${
-                        isCompleted ? 'bg-primary-500' : 'bg-blush-200'
+                        isCompleted ? 'bg-primary' : 'bg-accent'
                       }`}
                     />
                   )}
@@ -195,7 +195,7 @@ function ServiceStep({
     <div className="space-y-6">
       {!selectedCategory ? (
         <>
-          <h3 className="text-xl font-display text-noir text-center mb-6">
+          <h3 className="text-xl font-display text-foreground text-center mb-6">
             Select a Service Category
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -211,7 +211,7 @@ function ServiceStep({
                   fill
                   className="object-cover transition-transform duration-300 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-noir/70 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/70 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-4">
                   <span className="text-white font-medium">{category.name}</span>
                 </div>
@@ -224,11 +224,11 @@ function ServiceStep({
           <div className="flex items-center gap-4 mb-6">
             <button
               onClick={() => setSelectedCategory(null)}
-              className="p-2 hover:bg-blush-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-accent rounded-lg transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
-            <h3 className="text-xl font-display text-noir">
+            <h3 className="text-xl font-display text-foreground">
               Select a Service
             </h3>
           </div>
@@ -242,10 +242,10 @@ function ServiceStep({
                   className="w-full flex items-center justify-between p-4 bg-white rounded-xl hover:shadow-md transition-all duration-300 group"
                 >
                   <div className="text-left">
-                    <span className="font-medium text-noir group-hover:text-rose-700 transition-colors">
+                    <span className="font-medium text-foreground group-hover:text-primary transition-colors">
                       {service.name}
                     </span>
-                    <div className="flex items-center gap-3 mt-1 text-sm text-charcoal/60">
+                    <div className="flex items-center gap-3 mt-1 text-sm text-muted">
                       <span className="flex items-center gap-1">
                         <Clock className="w-4 h-4" />
                         {service.duration}
@@ -253,10 +253,10 @@ function ServiceStep({
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-display text-rose-700">
+                    <span className="font-display text-primary">
                       {service.price}
                     </span>
-                    <ChevronRight className="w-5 h-5 text-charcoal/30 group-hover:text-rose-600 transition-colors" />
+                    <ChevronRight className="w-5 h-5 text-muted group-hover:text-primary transition-colors" />
                   </div>
                 </button>
               ))}
@@ -279,11 +279,11 @@ function StylistStep({
       <div className="flex items-center gap-4 mb-6">
         <button
           onClick={onBack}
-          className="p-2 hover:bg-blush-100 rounded-lg transition-colors"
+          className="p-2 hover:bg-accent rounded-lg transition-colors"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <h3 className="text-xl font-display text-noir">
+        <h3 className="text-xl font-display text-foreground">
           Choose Your Stylist
         </h3>
       </div>
@@ -291,17 +291,17 @@ function StylistStep({
       {/* No Preference Option */}
       <button
         onClick={() => onSelect('No Preference')}
-        className="w-full flex items-center justify-between p-4 bg-white rounded-xl hover:shadow-md transition-all duration-300 group border-2 border-dashed border-blush-200 hover:border-rose-300"
+        className="w-full flex items-center justify-between p-4 bg-white rounded-xl hover:shadow-md transition-all duration-300 group border-2 border-dashed border-border hover:border-border"
       >
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-full bg-blush-100 flex items-center justify-center">
-            <User className="w-6 h-6 text-charcoal/40" />
+          <div className="w-14 h-14 rounded-full bg-accent flex items-center justify-center">
+            <User className="w-6 h-6 text-muted" />
           </div>
-          <span className="font-medium text-charcoal/70 group-hover:text-rose-700 transition-colors">
+          <span className="font-medium text-muted group-hover:text-primary transition-colors">
             No Preference - First Available
           </span>
         </div>
-        <ChevronRight className="w-5 h-5 text-charcoal/30 group-hover:text-rose-600 transition-colors" />
+        <ChevronRight className="w-5 h-5 text-muted group-hover:text-primary transition-colors" />
       </button>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -320,14 +320,14 @@ function StylistStep({
               />
             </div>
             <div className="flex-grow min-w-0">
-              <span className="font-medium text-noir group-hover:text-rose-700 transition-colors block">
+              <span className="font-medium text-foreground group-hover:text-primary transition-colors block">
                 {stylist.name}
               </span>
-              <span className="text-sm text-charcoal/60 truncate block">
+              <span className="text-sm text-muted truncate block">
                 {stylist.title}
               </span>
             </div>
-            <ChevronRight className="w-5 h-5 text-charcoal/30 group-hover:text-rose-600 transition-colors flex-shrink-0" />
+            <ChevronRight className="w-5 h-5 text-muted group-hover:text-primary transition-colors flex-shrink-0" />
           </button>
         ))}
       </div>
@@ -388,18 +388,18 @@ function DateTimeStep({
       <div className="flex items-center gap-4 mb-6">
         <button
           onClick={onBack}
-          className="p-2 hover:bg-blush-100 rounded-lg transition-colors"
+          className="p-2 hover:bg-accent rounded-lg transition-colors"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <h3 className="text-xl font-display text-noir">
+        <h3 className="text-xl font-display text-foreground">
           Select Date & Time
         </h3>
       </div>
 
       {/* Date Selection */}
       <div>
-        <p className="text-sm font-medium text-charcoal/60 mb-3">Select Date</p>
+        <p className="text-sm font-medium text-muted mb-3">Select Date</p>
         <div className="flex gap-3 overflow-x-auto pb-2">
           {dates.map((date) => (
             <button
@@ -407,8 +407,8 @@ function DateTimeStep({
               onClick={() => setSelectedDate(date.value)}
               className={`flex-shrink-0 w-20 py-3 rounded-xl transition-all duration-300 ${
                 selectedDate === date.value
-                  ? 'bg-rose-700 text-white shadow-lg shadow-rose-700/30'
-                  : 'bg-white text-charcoal hover:bg-blush-50'
+                  ? 'bg-primary text-white shadow-lg shadow-primary/30'
+                  : 'bg-white text-muted hover:bg-accent'
               }`}
             >
               <span className="block text-xs">{date.label}</span>
@@ -425,7 +425,7 @@ function DateTimeStep({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <p className="text-sm font-medium text-charcoal/60 mb-3">Select Time</p>
+          <p className="text-sm font-medium text-muted mb-3">Select Time</p>
           <div className="grid grid-cols-4 gap-2">
             {timeSlots.map((time) => (
               <button
@@ -433,8 +433,8 @@ function DateTimeStep({
                 onClick={() => setSelectedTime(time)}
                 className={`py-2 px-3 rounded-lg text-sm transition-all duration-300 ${
                   selectedTime === time
-                    ? 'bg-rose-700 text-white shadow-md'
-                    : 'bg-white text-charcoal hover:bg-blush-50'
+                    ? 'bg-primary text-white shadow-md'
+                    : 'bg-white text-muted hover:bg-accent'
                 }`}
               >
                 {time}
@@ -451,7 +451,7 @@ function DateTimeStep({
           animate={{ opacity: 1, y: 0 }}
           className="pt-4"
         >
-          <Button variant="rose" fullWidth onClick={handleContinue}>
+          <Button variant="primary" fullWidth onClick={handleContinue}>
             Continue
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
@@ -482,54 +482,54 @@ function ConfirmStep({
       <div className="flex items-center gap-4 mb-6">
         <button
           onClick={onBack}
-          className="p-2 hover:bg-blush-100 rounded-lg transition-colors"
+          className="p-2 hover:bg-accent rounded-lg transition-colors"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <h3 className="text-xl font-display text-noir">
+        <h3 className="text-xl font-display text-foreground">
           Confirm Your Appointment
         </h3>
       </div>
 
       <Card variant="bordered" padding="lg">
         <div className="space-y-4">
-          <div className="flex justify-between items-start pb-4 border-b border-blush-100">
+          <div className="flex justify-between items-start pb-4 border-b border-border">
             <div>
-              <span className="text-sm text-charcoal/60">Service</span>
-              <p className="font-medium text-noir mt-1">{bookingData.service}</p>
-              <p className="text-sm text-charcoal/60">{bookingData.category}</p>
+              <span className="text-sm text-muted">Service</span>
+              <p className="font-medium text-foreground mt-1">{bookingData.service}</p>
+              <p className="text-sm text-muted">{bookingData.category}</p>
             </div>
-            <Scissors className="w-5 h-5 text-rose-600" />
+            <Scissors className="w-5 h-5 text-primary" />
           </div>
 
-          <div className="flex justify-between items-start pb-4 border-b border-blush-100">
+          <div className="flex justify-between items-start pb-4 border-b border-border">
             <div>
-              <span className="text-sm text-charcoal/60">Stylist</span>
-              <p className="font-medium text-noir mt-1">{bookingData.stylist}</p>
+              <span className="text-sm text-muted">Stylist</span>
+              <p className="font-medium text-foreground mt-1">{bookingData.stylist}</p>
             </div>
-            <User className="w-5 h-5 text-rose-600" />
+            <User className="w-5 h-5 text-primary" />
           </div>
 
-          <div className="flex justify-between items-start pb-4 border-b border-blush-100">
+          <div className="flex justify-between items-start pb-4 border-b border-border">
             <div>
-              <span className="text-sm text-charcoal/60">Date</span>
-              <p className="font-medium text-noir mt-1">{formattedDate}</p>
+              <span className="text-sm text-muted">Date</span>
+              <p className="font-medium text-foreground mt-1">{formattedDate}</p>
             </div>
-            <Calendar className="w-5 h-5 text-rose-600" />
+            <Calendar className="w-5 h-5 text-primary" />
           </div>
 
           <div className="flex justify-between items-start">
             <div>
-              <span className="text-sm text-charcoal/60">Time</span>
-              <p className="font-medium text-noir mt-1">{bookingData.time}</p>
+              <span className="text-sm text-muted">Time</span>
+              <p className="font-medium text-foreground mt-1">{bookingData.time}</p>
             </div>
-            <Clock className="w-5 h-5 text-rose-600" />
+            <Clock className="w-5 h-5 text-primary" />
           </div>
         </div>
       </Card>
 
-      <div className="bg-blush-50 rounded-xl p-4">
-        <p className="text-sm text-charcoal/70">
+      <div className="bg-accent rounded-xl p-4">
+        <p className="text-sm text-muted">
           To complete your booking, you will be redirected to our secure booking platform
           or you can call us directly.
         </p>
@@ -537,7 +537,7 @@ function ConfirmStep({
 
       <div className="flex flex-col sm:flex-row gap-3">
         <a href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer" className="flex-1">
-          <Button variant="rose" fullWidth>
+          <Button variant="primary" fullWidth>
             Complete Booking Online
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
@@ -556,10 +556,10 @@ function ConfirmStep({
 // Simple CTA Version for homepage
 export function BookingCTA() {
   return (
-    <section className="py-20 lg:py-28 bg-gradient-to-r from-noir via-charcoal to-noir relative overflow-hidden">
+    <section className="py-20 lg:py-28 bg-gradient-to-r from-primary-hover via-primary to-primary-hover relative overflow-hidden">
       {/* Decorative Elements */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-500/20 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-rose-gold-400/20 rounded-full blur-3xl" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-secondary/20 rounded-full blur-3xl" />
 
       <Container className="relative z-10">
         <div className="text-center max-w-3xl mx-auto">
@@ -568,20 +568,24 @@ export function BookingCTA() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="text-sm tracking-[0.3em] uppercase text-rose-gold-400 font-medium">
+            <span className="text-sm tracking-[0.3em] uppercase text-accent font-medium">
               Ready for Your Transformation?
             </span>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mt-4 mb-6">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-background mt-4 mb-6">
               Book Your Experience Today
             </h2>
-            <p className="text-lg text-white/70 mb-10">
+            <p className="text-lg text-mist mb-10">
               Take the first step toward looking and feeling your absolute best.
               Our talented team is ready to create a look you will love.
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Link href="/book">
-                <Button variant="rose" size="lg" className="group">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  className="group !bg-background !text-primary hover:!bg-accent"
+                >
                   Book Online
                   <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -590,7 +594,7 @@ export function BookingCTA() {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-white/30 text-white hover:bg-white hover:text-noir"
+                  className="!border-white/30 !text-white hover:!bg-white hover:!text-primary"
                 >
                   <Phone className="w-5 h-5 mr-2" />
                   {siteConfig.phone}

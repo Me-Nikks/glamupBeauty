@@ -17,13 +17,13 @@ export default function GalleryPage() {
       <section className="pt-32 pb-16 bg-gradient-glamour">
         <Container>
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-sm tracking-[0.3em] uppercase text-primary-600 font-medium">
+            <span className="text-sm tracking-[0.3em] uppercase text-primary font-medium">
               Our Work
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-noir mt-4 mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-foreground mt-4 mb-6">
               Gallery
             </h1>
-            <p className="text-lg text-charcoal/70">
+            <p className="text-lg text-muted">
               Browse through our collection of stunning transformations. Each image represents
               our commitment to artistry and our clients&apos; satisfaction.
             </p>

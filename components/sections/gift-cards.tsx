@@ -27,11 +27,11 @@ export function GiftCardsSection() {
   const finalAmount = customAmount ? parseInt(customAmount) : selectedAmount;
 
   return (
-    <section id="gift-cards" className="py-24 lg:py-32 bg-noir text-white relative overflow-hidden">
+    <section id="gift-cards" className="py-24 lg:py-32 bg-primary text-background relative overflow-hidden">
       {/* Background Decorations */}
       <div className="absolute inset-0">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-gold-500/10 rounded-full blur-3xl" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-secondary/10 rounded-full blur-3xl" />
       </div>
 
       <Container className="relative z-10">
@@ -42,15 +42,15 @@ export function GiftCardsSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <span className="inline-block text-sm tracking-[0.3em] uppercase text-gold-400 font-medium mb-4">
+            <span className="inline-block text-sm tracking-[0.3em] uppercase text-accent font-medium mb-4">
               Give The Gift Of Beauty
             </span>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-white mb-6">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-background mb-6">
               Gift Cards
             </h2>
-            <div className="w-32 h-1 bg-gradient-to-r from-blush-400 via-rose-500 to-gold-500 rounded-full mb-6" />
+            <div className="w-32 h-1 bg-gradient-to-r from-accent via-accent to-accent rounded-full mb-6" />
 
-            <p className="text-lg text-white/70 mb-8">
+            <p className="text-lg text-mist mb-8">
               Treat someone special to a day of pampering and transformation.
               Our digital gift cards are delivered instantly via email.
             </p>
@@ -58,38 +58,38 @@ export function GiftCardsSection() {
             {/* Benefits */}
             <div className="space-y-4 mb-8">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-blush-500/20 rounded-full flex items-center justify-center">
-                  <Send className="w-5 h-5 text-blush-300" />
+                <div className="w-10 h-10 bg-accent/20 rounded-full flex items-center justify-center">
+                  <Send className="w-5 h-5 text-accent" />
                 </div>
-                <span className="text-white/80">Instant email delivery</span>
+                <span className="text-mist">Instant email delivery</span>
               </div>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-gold-500/20 rounded-full flex items-center justify-center">
-                  <Heart className="w-5 h-5 text-gold-400" />
+                <div className="w-10 h-10 bg-secondary/20 rounded-full flex items-center justify-center">
+                  <Heart className="w-5 h-5 text-accent" />
                 </div>
-                <span className="text-white/80">Personalized message included</span>
+                <span className="text-mist">Personalized message included</span>
               </div>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-rose-500/20 rounded-full flex items-center justify-center">
-                  <Gift className="w-5 h-5 text-rose-400" />
+                <div className="w-10 h-10 bg-accent/20 rounded-full flex items-center justify-center">
+                  <Gift className="w-5 h-5 text-accent" />
                 </div>
-                <span className="text-white/80">Valid for all services & products</span>
+                <span className="text-mist">Valid for all services & products</span>
               </div>
             </div>
 
             {/* Gift Card Preview */}
             <div className="relative">
-              <div className="absolute -inset-2 bg-gradient-to-r from-blush-400 via-rose-500 to-gold-500 rounded-2xl blur opacity-50" />
-              <div className="relative bg-gradient-to-br from-noir via-charcoal to-noir rounded-2xl p-8 border border-white/10">
+              <div className="absolute -inset-2 bg-gradient-to-r from-accent via-accent to-accent rounded-2xl blur opacity-50" />
+              <div className="relative bg-gradient-to-br from-primary via-primary-hover to-primary rounded-2xl p-8 border border-white/10">
                 <div className="flex justify-between items-start mb-8">
                   <div>
-                    <h3 className="text-2xl font-display text-white">Blush Beauty Bar</h3>
-                    <p className="text-sm text-white/60">Gift Card</p>
+                    <h3 className="text-2xl font-display text-background">Glamup Beauty</h3>
+                    <p className="text-sm text-mist">Gift Card</p>
                   </div>
-                  <Gift className="w-8 h-8 text-gold-400" />
+                  <Gift className="w-8 h-8 text-accent" />
                 </div>
-                <div className="text-4xl font-display text-gold-400">
-                  ${finalAmount || '---'}
+                <div className="text-4xl font-display text-accent">
+                  ₹{finalAmount || '---'}
                 </div>
               </div>
             </div>
@@ -101,12 +101,12 @@ export function GiftCardsSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <div className="bg-white rounded-3xl p-8 text-noir">
-              <h3 className="text-2xl font-display text-noir mb-6">Purchase Gift Card</h3>
+            <div className="bg-white rounded-3xl p-8 text-foreground">
+              <h3 className="text-2xl font-display text-foreground mb-6">Purchase Gift Card</h3>
 
               {/* Amount Selection */}
               <div className="mb-6">
-                <label className="block text-sm font-medium text-charcoal mb-3">
+                <label className="block text-sm font-medium text-muted mb-3">
                   Select Amount
                 </label>
                 <div className="grid grid-cols-3 gap-3 mb-3">
@@ -116,18 +116,18 @@ export function GiftCardsSection() {
                       onClick={() => handleAmountSelect(card.amount)}
                       className={`relative py-3 px-4 rounded-xl border-2 transition-all duration-300 ${
                         selectedAmount === card.amount
-                          ? 'border-rose-500 bg-rose-50'
-                          : 'border-blush-200 hover:border-rose-300'
+                          ? 'border-border bg-accent'
+                          : 'border-border hover:border-border'
                       }`}
                     >
                       {card.popular && (
-                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-gold-500 text-noir text-xs px-2 py-0.5 rounded-full font-medium">
+                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-accent text-foreground text-xs px-2 py-0.5 rounded-full font-medium">
                           Popular
                         </span>
                       )}
-                      <span className="font-display text-lg">${card.amount}</span>
+                      <span className="font-display text-lg">₹{card.amount}</span>
                       {selectedAmount === card.amount && (
-                        <Check className="absolute top-2 right-2 w-4 h-4 text-rose-600" />
+                        <Check className="absolute top-2 right-2 w-4 h-4 text-primary" />
                       )}
                     </button>
                   ))}
@@ -135,13 +135,13 @@ export function GiftCardsSection() {
 
                 {/* Custom Amount */}
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-charcoal/50">$</span>
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted">₹</span>
                   <input
                     type="number"
                     placeholder="Custom amount"
                     value={customAmount}
                     onChange={handleCustomAmountChange}
-                    className="w-full pl-8 pr-4 py-3 rounded-xl border-2 border-blush-200 focus:border-rose-500 focus:ring-0 outline-none transition-colors"
+                    className="w-full pl-8 pr-4 py-3 rounded-xl border-2 border-border focus:border-border focus:ring-0 outline-none transition-colors"
                     min="25"
                     max="1000"
                   />
@@ -150,7 +150,7 @@ export function GiftCardsSection() {
 
               {/* Recipient Email */}
               <div className="mb-4">
-                <label className="block text-sm font-medium text-charcoal mb-2">
+                <label className="block text-sm font-medium text-muted mb-2">
                   Recipient Email
                 </label>
                 <input
@@ -158,13 +158,13 @@ export function GiftCardsSection() {
                   placeholder="friend@email.com"
                   value={recipientEmail}
                   onChange={(e) => setRecipientEmail(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border-2 border-blush-200 focus:border-rose-500 focus:ring-0 outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-border focus:border-border focus:ring-0 outline-none transition-colors"
                 />
               </div>
 
               {/* Sender Name */}
               <div className="mb-4">
-                <label className="block text-sm font-medium text-charcoal mb-2">
+                <label className="block text-sm font-medium text-muted mb-2">
                   Your Name
                 </label>
                 <input
@@ -172,13 +172,13 @@ export function GiftCardsSection() {
                   placeholder="Your name"
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border-2 border-blush-200 focus:border-rose-500 focus:ring-0 outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-border focus:border-border focus:ring-0 outline-none transition-colors"
                 />
               </div>
 
               {/* Message */}
               <div className="mb-6">
-                <label className="block text-sm font-medium text-charcoal mb-2">
+                <label className="block text-sm font-medium text-muted mb-2">
                   Personal Message (optional)
                 </label>
                 <textarea
@@ -186,18 +186,18 @@ export function GiftCardsSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   rows={3}
-                  className="w-full px-4 py-3 rounded-xl border-2 border-blush-200 focus:border-rose-500 focus:ring-0 outline-none transition-colors resize-none"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-border focus:border-border focus:ring-0 outline-none transition-colors resize-none"
                 />
               </div>
 
               {/* Purchase Button */}
-              <Button variant="rose" fullWidth size="lg" className="group">
+              <Button variant="primary" fullWidth size="lg" className="group">
                 <CreditCard className="w-5 h-5 mr-2" />
-                Purchase ${finalAmount || 0} Gift Card
+                Purchase ₹{finalAmount || 0} Gift Card
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
 
-              <p className="text-xs text-charcoal/50 text-center mt-4">
+              <p className="text-xs text-muted text-center mt-4">
                 Gift cards never expire. Can be used for any service or product.
               </p>
             </div>

@@ -16,13 +16,13 @@ export default function TeamPage() {
       <section className="pt-32 pb-16 bg-gradient-glamour">
         <Container>
           <div className="text-center max-w-3xl mx-auto">
-            <span className="text-sm tracking-[0.3em] uppercase text-primary-600 font-medium">
+            <span className="text-sm tracking-[0.3em] uppercase text-primary font-medium">
               Our Artists
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-noir mt-4 mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-foreground mt-4 mb-6">
               Meet the Team
             </h1>
-            <p className="text-lg text-charcoal/70">
+            <p className="text-lg text-muted">
               Our talented team of beauty professionals brings years of experience,
               continuous education, and a genuine passion for making every client
               feel beautiful.
@@ -38,19 +38,19 @@ export default function TeamPage() {
       <section className="py-20 bg-white">
         <Container>
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-noir mb-4">
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
               Why Choose Our Team?
             </h2>
-            <p className="text-charcoal/70 max-w-2xl mx-auto">
+            <p className="text-muted max-w-2xl mx-auto">
               What sets our stylists apart is their commitment to excellence and ongoing education.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center p-8">
-              <div className="w-16 h-16 bg-blush-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg
-                  className="w-8 h-8 text-primary-600"
+                  className="w-8 h-8 text-primary"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -63,19 +63,19 @@ export default function TeamPage() {
                   />
                 </svg>
               </div>
-              <h3 className="text-xl font-serif font-semibold text-noir mb-2">
+              <h3 className="text-xl font-serif font-semibold text-foreground mb-2">
                 Continuous Education
               </h3>
-              <p className="text-charcoal/60">
+              <p className="text-muted">
                 Our team regularly attends workshops, seminars, and training sessions
                 with industry leaders to stay current with the latest techniques.
               </p>
             </div>
 
             <div className="text-center p-8">
-              <div className="w-16 h-16 bg-blush-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg
-                  className="w-8 h-8 text-primary-600"
+                  className="w-8 h-8 text-primary"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -88,19 +88,19 @@ export default function TeamPage() {
                   />
                 </svg>
               </div>
-              <h3 className="text-xl font-serif font-semibold text-noir mb-2">
+              <h3 className="text-xl font-serif font-semibold text-foreground mb-2">
                 Personalized Approach
               </h3>
-              <p className="text-charcoal/60">
+              <p className="text-muted">
                 Every client receives a thorough consultation to understand their
                 lifestyle, preferences, and goals before any service begins.
               </p>
             </div>
 
             <div className="text-center p-8">
-              <div className="w-16 h-16 bg-blush-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg
-                  className="w-8 h-8 text-primary-600"
+                  className="w-8 h-8 text-primary"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -113,10 +113,10 @@ export default function TeamPage() {
                   />
                 </svg>
               </div>
-              <h3 className="text-xl font-serif font-semibold text-noir mb-2">
+              <h3 className="text-xl font-serif font-semibold text-foreground mb-2">
                 Premium Products
               </h3>
-              <p className="text-charcoal/60">
+              <p className="text-muted">
                 We use only the highest quality, professional-grade products that
                 deliver exceptional results while maintaining hair health.
               </p>

@@ -24,14 +24,14 @@ export function BeforeAfter({ showAll = false, limit = 4 }: BeforeAfterProps) {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block text-sm tracking-[0.3em] uppercase text-rose-700 font-medium mb-4">
+          <span className="inline-block text-sm tracking-[0.3em] uppercase text-primary font-medium mb-4">
             Transformations
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-noir mb-6">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-foreground mb-6">
             Before & After
           </h2>
           <div className="section-divider mb-6" />
-          <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
+          <p className="text-lg text-muted max-w-2xl mx-auto">
             Witness the magic of our transformations. Drag the slider to see
             the incredible results our artists create.
           </p>
@@ -136,12 +136,12 @@ function BeforeAfterCard({ item, index }: { item: BeforeAfterType; index: number
             style={{ left: `${sliderPosition}%`, transform: 'translateX(-50%)' }}
           >
             {/* Slider Handle */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-xl flex items-center justify-center border-4 border-rose-500">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-xl flex items-center justify-center border-4 border-border">
               <div className="flex gap-0.5">
-                <svg className="w-4 h-4 text-rose-600" viewBox="0 0 24 24" fill="currentColor">
+                <svg className="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
                 </svg>
-                <svg className="w-4 h-4 text-rose-600" viewBox="0 0 24 24" fill="currentColor">
+                <svg className="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z" />
                 </svg>
               </div>
@@ -149,27 +149,27 @@ function BeforeAfterCard({ item, index }: { item: BeforeAfterType; index: number
           </div>
 
           {/* Labels */}
-          <div className="absolute top-4 left-4 px-4 py-2 bg-noir/80 backdrop-blur-sm rounded-full">
+          <div className="absolute top-4 left-4 px-4 py-2 bg-foreground/80 backdrop-blur-sm rounded-full">
             <span className="text-xs font-medium text-white uppercase tracking-wider">Before</span>
           </div>
           <div className="absolute top-4 right-4 px-4 py-2 bg-white/90 backdrop-blur-sm rounded-full">
-            <span className="text-xs font-medium text-noir uppercase tracking-wider">After</span>
+            <span className="text-xs font-medium text-foreground uppercase tracking-wider">After</span>
           </div>
 
           {/* Drag hint */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-noir/70 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-foreground/70 backdrop-blur-sm rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
             <span className="text-xs text-white">Drag to compare</span>
           </div>
         </div>
 
         {/* Info */}
         <div className="p-6">
-          <p className="text-charcoal mb-3">{item.description}</p>
+          <p className="text-muted mb-3">{item.description}</p>
           <div className="flex justify-between items-center text-sm">
-            <span className="px-3 py-1 bg-blush-100 text-rose-700 rounded-full font-medium">
+            <span className="px-3 py-1 bg-accent text-primary rounded-full font-medium">
               {item.service}
             </span>
-            <span className="text-charcoal/60">by {item.stylist}</span>
+            <span className="text-muted">by {item.stylist}</span>
           </div>
         </div>
       </div>

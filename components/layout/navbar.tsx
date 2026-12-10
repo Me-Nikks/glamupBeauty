@@ -37,7 +37,7 @@ export function Navbar() {
           isScrolled ? 'opacity-0 -translate-y-full' : 'opacity-100 translate-y-0'
         )}
       >
-        <div className="bg-gradient-to-r from-blush-50 via-white to-blush-50 border-b border-blush-100">
+        <div className="bg-gradient-to-r from-accent via-white to-accent border-b border-border">
           <Container>
             <div className="flex items-center justify-between py-2 text-xs">
               <div className="flex items-center gap-4">
@@ -45,28 +45,28 @@ export function Navbar() {
                   href={siteConfig.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-rose-600 hover:text-rose-700 transition-colors"
+                  className="flex items-center gap-1.5 text-primary hover:text-primary transition-colors"
                 >
                   <Instagram className="w-3.5 h-3.5" />
                   <span className="font-medium">{siteConfig.instagramHandle}</span>
                 </a>
-                <span className="text-blush-300">|</span>
-                <div className="flex items-center gap-1.5 text-charcoal/60">
+                <span className="text-primary">|</span>
+                <div className="flex items-center gap-1.5 text-muted">
                   <MapPin className="w-3.5 h-3.5" />
-                  <span>Downtown LA</span>
+                  <span>Tumakuru</span>
                 </div>
               </div>
               <div className="flex items-center gap-4">
                 <a
                   href={`tel:${siteConfig.phone}`}
-                  className="flex items-center gap-1.5 text-charcoal/70 hover:text-rose-600 transition-colors"
+                  className="flex items-center gap-1.5 text-muted hover:text-primary transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>{siteConfig.phone}</span>
                 </a>
                 <Link
                   href="/book"
-                  className="flex items-center gap-1.5 px-3 py-1 bg-rose-600 text-white rounded-full hover:bg-rose-700 transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1 bg-primary text-white rounded-full hover:bg-primary-hover transition-colors"
                 >
                   <Sparkles className="w-3 h-3" />
                   <span className="font-medium">Book Now</span>
@@ -100,13 +100,13 @@ export function Navbar() {
                   className={clsx(
                     'text-sm font-medium tracking-wide transition-all duration-300 relative group',
                     pathname === item.href
-                      ? 'text-rose-700'
-                      : 'text-charcoal/70 hover:text-rose-600'
+                      ? 'text-primary'
+                      : 'text-muted hover:text-primary'
                   )}
                 >
                   {item.name}
                   <span className={clsx(
-                    'absolute -bottom-1 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-rose-400 transition-all duration-300',
+                    'absolute -bottom-1 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-accent transition-all duration-300',
                     pathname === item.href ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
                   )} />
                 </Link>
@@ -121,18 +121,18 @@ export function Navbar() {
               >
                 {/* Decorative flourish */}
                 <div className="hidden lg:flex items-center justify-center gap-3 mb-1">
-                  <div className="w-8 h-[1px] bg-gradient-to-r from-transparent to-rose-300" />
-                  <Heart className="w-3 h-3 text-rose-400" fill="currentColor" />
-                  <div className="w-8 h-[1px] bg-gradient-to-l from-transparent to-rose-300" />
+                  <div className="w-8 h-[1px] bg-gradient-to-r from-transparent to-accent" />
+                  <Heart className="w-3 h-3 text-primary" fill="currentColor" />
+                  <div className="w-8 h-[1px] bg-gradient-to-l from-transparent to-accent" />
                 </div>
                 <span className={clsx(
                   'font-display tracking-wide block transition-all duration-300',
                   isScrolled ? 'text-2xl' : 'text-2xl lg:text-3xl'
                 )}>
-                  <span className="text-noir">Blush</span>
+                  <span className="brand-wordmark">Glamup</span>
                 </span>
-                <span className="text-[10px] lg:text-xs tracking-[0.3em] uppercase text-rose-600 font-medium">
-                  Beauty Bar
+                <span className="text-[10px] lg:text-xs tracking-[0.3em] uppercase text-primary font-medium">
+                  Beauty
                 </span>
               </motion.div>
             </Link>
@@ -146,13 +146,13 @@ export function Navbar() {
                   className={clsx(
                     'text-sm font-medium tracking-wide transition-all duration-300 relative group',
                     pathname === item.href
-                      ? 'text-rose-700'
-                      : 'text-charcoal/70 hover:text-rose-600'
+                      ? 'text-primary'
+                      : 'text-muted hover:text-primary'
                   )}
                 >
                   {item.name}
                   <span className={clsx(
-                    'absolute -bottom-1 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-rose-400 transition-all duration-300',
+                    'absolute -bottom-1 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-accent transition-all duration-300',
                     pathname === item.href ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
                   )} />
                 </Link>
@@ -163,7 +163,7 @@ export function Navbar() {
             <div className="lg:hidden flex items-center gap-3">
               <a
                 href={`tel:${siteConfig.phone}`}
-                className="p-2 text-rose-600"
+                className="p-2 text-primary"
               >
                 <Phone className="w-5 h-5" />
               </a>
@@ -171,7 +171,7 @@ export function Navbar() {
                 onClick={() => setIsOpen(!isOpen)}
                 className={clsx(
                   'p-2 rounded-full transition-all duration-300',
-                  isOpen ? 'bg-rose-100 text-rose-700' : 'text-noir hover:bg-blush-50'
+                  isOpen ? 'bg-accent text-primary' : 'text-foreground hover:bg-accent'
                 )}
                 aria-label="Toggle menu"
               >
@@ -184,7 +184,7 @@ export function Navbar() {
         {/* Decorative bottom border */}
         <div className={clsx(
           'absolute bottom-0 left-0 right-0 h-[1px] transition-opacity duration-300',
-          isScrolled ? 'bg-blush-100 opacity-100' : 'opacity-0'
+          isScrolled ? 'bg-accent opacity-100' : 'opacity-0'
         )} />
       </header>
 
@@ -202,7 +202,7 @@ export function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-noir/20 backdrop-blur-sm"
+              className="absolute inset-0 bg-foreground/20 backdrop-blur-sm"
               onClick={() => setIsOpen(false)}
             />
 
@@ -215,11 +215,11 @@ export function Navbar() {
               className="absolute top-0 right-0 bottom-0 w-full max-w-xs bg-white shadow-2xl"
             >
               {/* Decorative header */}
-              <div className="bg-gradient-to-r from-blush-50 to-rose-50 px-6 pt-20 pb-6 border-b border-blush-100">
+              <div className="bg-gradient-to-r from-accent to-accent px-6 pt-20 pb-6 border-b border-border">
                 <div className="text-center">
-                  <span className="font-display text-2xl text-noir">Blush</span>
-                  <span className="block text-xs tracking-[0.3em] uppercase text-rose-600 mt-1">
-                    Beauty Bar
+                  <span className="brand-wordmark font-display text-2xl">Glamup</span>
+                  <span className="block text-xs tracking-[0.3em] uppercase text-primary mt-1">
+                    Beauty
                   </span>
                 </div>
               </div>
@@ -240,13 +240,13 @@ export function Navbar() {
                         className={clsx(
                           'flex items-center justify-between py-3 px-4 rounded-xl transition-all duration-300',
                           pathname === item.href
-                            ? 'bg-rose-50 text-rose-700'
-                            : 'text-charcoal hover:bg-blush-50 hover:text-rose-600'
+                            ? 'bg-accent text-primary'
+                            : 'text-muted hover:bg-accent hover:text-primary'
                         )}
                       >
                         <span className="font-medium">{item.name}</span>
                         {pathname === item.href && (
-                          <Sparkles className="w-4 h-4 text-rose-400" />
+                          <Sparkles className="w-4 h-4 text-primary" />
                         )}
                       </Link>
                     </motion.div>
@@ -254,9 +254,9 @@ export function Navbar() {
                 </nav>
 
                 {/* CTA */}
-                <div className="mt-6 pt-6 border-t border-blush-100">
+                <div className="mt-6 pt-6 border-t border-border">
                   <Link href="/book" onClick={() => setIsOpen(false)}>
-                    <Button variant="rose" fullWidth className="rounded-full">
+                    <Button variant="primary" fullWidth className="rounded-full">
                       <Sparkles className="w-4 h-4 mr-2" />
                       Book Appointment
                     </Button>
@@ -267,10 +267,10 @@ export function Navbar() {
                 <div className="mt-6 space-y-4">
                   <a
                     href={`tel:${siteConfig.phone}`}
-                    className="flex items-center gap-3 text-charcoal/70 hover:text-rose-600 transition-colors"
+                    className="flex items-center gap-3 text-muted hover:text-primary transition-colors"
                   >
-                    <div className="w-10 h-10 rounded-full bg-blush-50 flex items-center justify-center">
-                      <Phone className="w-4 h-4 text-rose-500" />
+                    <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center">
+                      <Phone className="w-4 h-4 text-primary" />
                     </div>
                     <span className="text-sm">{siteConfig.phone}</span>
                   </a>
@@ -278,10 +278,10 @@ export function Navbar() {
                     href={siteConfig.social.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-charcoal/70 hover:text-rose-600 transition-colors"
+                    className="flex items-center gap-3 text-muted hover:text-primary transition-colors"
                   >
-                    <div className="w-10 h-10 rounded-full bg-blush-50 flex items-center justify-center">
-                      <Instagram className="w-4 h-4 text-rose-500" />
+                    <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center">
+                      <Instagram className="w-4 h-4 text-primary" />
                     </div>
                     <span className="text-sm">{siteConfig.instagramHandle}</span>
                   </a>

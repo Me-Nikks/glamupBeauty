@@ -9,26 +9,39 @@ import { siteConfig, navigation, serviceCategories } from '@/lib/config';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const salonAddress = [
+    siteConfig.address.street,
+    siteConfig.address.suite,
+    [siteConfig.address.city, siteConfig.address.state, siteConfig.address.country]
+      .filter(Boolean)
+      .join(', '),
+  ]
+    .filter(Boolean)
+    .join(', ');
 
   return (
-    <footer className="bg-noir text-white">
+    <footer className="bg-primary text-background">
       {/* CTA Section */}
-      <div className="py-16 lg:py-20 bg-gradient-to-r from-rose-800 via-rose-700 to-rose-800 relative overflow-hidden">
+      <div className="py-16 lg:py-20 bg-gradient-to-r from-primary-hover via-primary to-primary-hover relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-blush-500/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-gold-500/10 rounded-full blur-3xl" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-secondary/10 rounded-full blur-3xl" />
         </div>
         <Container className="relative z-10">
           <div className="text-center max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display text-white mb-6">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display text-background mb-6">
               Ready For Your Transformation?
             </h2>
-            <p className="text-lg text-white/80 mb-8">
+            <p className="text-lg text-mist mb-8">
               Book your appointment today and let our talented team create a look you will love.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Link href="/book">
-                <Button variant="gold" size="lg" className="group">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="group !border-white !text-white hover:!bg-white hover:!text-primary"
+                >
                   <Calendar className="w-5 h-5 mr-2" />
                   Book Your Appointment
                   <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -38,7 +51,7 @@ export function Footer() {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-white/30 text-white hover:bg-white hover:text-rose-800"
+                  className="!border-white/30 !text-white hover:!bg-white hover:!text-primary"
                 >
                   <Phone className="w-5 h-5 mr-2" />
                   {siteConfig.phone}
@@ -61,14 +74,14 @@ export function Footer() {
               className="space-y-6"
             >
               <div>
-                <span className="text-3xl font-display">
-                  Blush
+                <span className="text-3xl font-display text-background">
+                  Glamup
                 </span>
-                <span className="block text-sm tracking-[0.2em] uppercase text-gold-400 -mt-1">
-                  Beauty Bar
+                <span className="block text-sm tracking-[0.2em] uppercase text-mist -mt-1">
+                  Beauty
                 </span>
               </div>
-              <p className="text-white/70 text-sm leading-relaxed">
+              <p className="text-mist text-sm leading-relaxed">
                 {siteConfig.tagline}. Experience premium beauty services in our Instagram-worthy studio.
               </p>
               <div className="flex gap-4">
@@ -76,7 +89,7 @@ export function Footer() {
                   href={siteConfig.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 bg-white/10 rounded-full hover:bg-rose-600 transition-colors duration-300"
+                  className="p-2 bg-white/10 rounded-full hover:bg-primary-hover transition-colors duration-300"
                   aria-label="Instagram"
                 >
                   <Instagram className="w-5 h-5" />
@@ -85,7 +98,7 @@ export function Footer() {
                   href={siteConfig.social.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 bg-white/10 rounded-full hover:bg-rose-600 transition-colors duration-300"
+                  className="p-2 bg-white/10 rounded-full hover:bg-primary-hover transition-colors duration-300"
                   aria-label="Facebook"
                 >
                   <Facebook className="w-5 h-5" />
@@ -94,7 +107,7 @@ export function Footer() {
                   href={siteConfig.social.tiktok}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 bg-white/10 rounded-full hover:bg-rose-600 transition-colors duration-300"
+                  className="p-2 bg-white/10 rounded-full hover:bg-primary-hover transition-colors duration-300"
                   aria-label="TikTok"
                 >
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
@@ -105,7 +118,7 @@ export function Footer() {
                   href={siteConfig.social.pinterest}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 bg-white/10 rounded-full hover:bg-rose-600 transition-colors duration-300"
+                  className="p-2 bg-white/10 rounded-full hover:bg-primary-hover transition-colors duration-300"
                   aria-label="Pinterest"
                 >
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
@@ -128,7 +141,7 @@ export function Footer() {
                   <li key={item.name}>
                     <Link
                       href={item.href}
-                      className="text-white/70 hover:text-gold-400 transition-colors duration-300 text-sm"
+                      className="text-mist hover:text-background transition-colors duration-300 text-sm"
                     >
                       {item.name}
                     </Link>
@@ -137,7 +150,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="/book"
-                    className="text-gold-400 hover:text-gold-300 transition-colors duration-300 text-sm font-medium"
+                    className="text-mist hover:text-background transition-colors duration-300 text-sm font-medium"
                   >
                     Book Appointment
                   </Link>
@@ -158,7 +171,7 @@ export function Footer() {
                   <li key={category.slug}>
                     <Link
                       href={`/services/${category.slug}`}
-                      className="text-white/70 hover:text-gold-400 transition-colors duration-300 text-sm"
+                      className="text-mist hover:text-background transition-colors duration-300 text-sm"
                     >
                       {category.name}
                     </Link>
@@ -177,36 +190,30 @@ export function Footer() {
               <h4 className="text-lg font-display mb-6">Visit Us</h4>
               <ul className="space-y-4">
                 <li className="flex gap-3">
-                  <MapPin className="w-5 h-5 text-gold-400 flex-shrink-0 mt-0.5" />
-                  <span className="text-white/70 text-sm">
-                    {siteConfig.address.street}
-                    <br />
-                    {siteConfig.address.suite}
-                    <br />
-                    {siteConfig.address.city}, {siteConfig.address.state} {siteConfig.address.zip}
-                  </span>
+                  <MapPin className="w-5 h-5 text-mist flex-shrink-0 mt-0.5" />
+                  <span className="text-mist text-sm">{salonAddress}</span>
                 </li>
                 <li className="flex gap-3">
-                  <Phone className="w-5 h-5 text-gold-400 flex-shrink-0" />
+                  <Phone className="w-5 h-5 text-mist flex-shrink-0" />
                   <a
                     href={`tel:${siteConfig.phone}`}
-                    className="text-white/70 hover:text-gold-400 transition-colors duration-300 text-sm"
+                    className="text-mist hover:text-background transition-colors duration-300 text-sm"
                   >
                     {siteConfig.phone}
                   </a>
                 </li>
                 <li className="flex gap-3">
-                  <Mail className="w-5 h-5 text-gold-400 flex-shrink-0" />
+                  <Mail className="w-5 h-5 text-mist flex-shrink-0" />
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="text-white/70 hover:text-gold-400 transition-colors duration-300 text-sm"
+                    className="text-mist hover:text-background transition-colors duration-300 text-sm"
                   >
                     {siteConfig.email}
                   </a>
                 </li>
                 <li className="flex gap-3">
-                  <Clock className="w-5 h-5 text-gold-400 flex-shrink-0 mt-0.5" />
-                  <div className="text-white/70 text-sm">
+                  <Clock className="w-5 h-5 text-mist flex-shrink-0 mt-0.5" />
+                  <div className="text-mist text-sm">
                     <p>Mon - Tue: 10am - 7pm</p>
                     <p>Wed - Thu: 10am - 8pm</p>
                     <p>Fri: 9am - 9pm</p>
@@ -223,12 +230,12 @@ export function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-white/10 py-6">
         <Container>
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/50">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-mist">
             <p>
               &copy; {currentYear} {siteConfig.name}. All rights reserved.
             </p>
             <p className="flex items-center gap-1">
-              Made with <Heart className="w-4 h-4 text-rose-500 fill-rose-500" /> in Los Angeles
+              Made with <Heart className="w-4 h-4 text-mist fill-current" /> in Tumakuru
             </p>
           </div>
         </Container>

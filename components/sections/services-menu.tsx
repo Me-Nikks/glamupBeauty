@@ -34,14 +34,14 @@ export function ServicesMenu({ showAll = false, limit = 5 }: ServicesMenuProps) 
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block text-sm tracking-[0.3em] uppercase text-rose-700 font-medium mb-4">
+          <span className="inline-block text-sm tracking-[0.3em] uppercase text-primary font-medium mb-4">
             Our Services
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-noir mb-6">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-foreground mb-6">
             What We Offer
           </h2>
           <div className="section-divider mb-6" />
-          <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
+          <p className="text-lg text-muted max-w-2xl mx-auto">
             From hair transformations to lash perfection, discover our curated menu
             of premium beauty services designed to make you feel your absolute best.
           </p>
@@ -96,12 +96,12 @@ function ServiceCategoryCard({ category, index }: { category: ServiceCategory; i
               className="object-cover transition-transform duration-700 group-hover:scale-110"
             />
             {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-noir/80 via-noir/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/30 to-transparent" />
 
             {/* Starting Price Badge */}
             <div className="absolute top-4 right-4">
               <div className="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full">
-                <span className="text-sm font-semibold text-rose-800">From {category.startingPrice}</span>
+                <span className="text-sm font-semibold text-primary">From {category.startingPrice}</span>
               </div>
             </div>
 
@@ -113,28 +113,28 @@ function ServiceCategoryCard({ category, index }: { category: ServiceCategory; i
                 </div>
                 <h3 className="text-2xl font-display text-white">{category.name}</h3>
               </div>
-              <p className="text-white/80 text-sm line-clamp-2">{category.description}</p>
+              <p className="text-mist text-sm line-clamp-2">{category.description}</p>
             </div>
           </div>
 
           {/* Services Preview */}
-          <div className="p-6 bg-gradient-to-b from-white to-blush-50/50">
+          <div className="p-6 bg-gradient-to-b from-white to-accent">
             <div className="space-y-3 mb-4">
               {category.services.slice(0, 3).map((service) => (
                 <div key={service.name} className="flex justify-between items-center text-sm">
-                  <span className="text-charcoal">{service.name}</span>
-                  <span className="text-rose-700 font-medium">{service.price}</span>
+                  <span className="text-muted">{service.name}</span>
+                  <span className="text-primary font-medium">{service.price}</span>
                 </div>
               ))}
             </div>
 
             {category.services.length > 3 && (
-              <p className="text-xs text-charcoal/50 mb-4">
+              <p className="text-xs text-muted mb-4">
                 +{category.services.length - 3} more services
               </p>
             )}
 
-            <div className="flex items-center text-rose-700 font-medium text-sm group-hover:text-rose-800 transition-colors">
+            <div className="flex items-center text-primary font-medium text-sm group-hover:text-primary transition-colors">
               View All {category.name} Services
               <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -157,10 +157,10 @@ export function FeaturedServices() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block text-sm tracking-[0.3em] uppercase text-rose-700 font-medium mb-4">
+          <span className="inline-block text-sm tracking-[0.3em] uppercase text-primary font-medium mb-4">
             Signature Services
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-noir mb-6">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-foreground mb-6">
             Most Loved
           </h2>
           <div className="section-divider" />
@@ -180,21 +180,21 @@ export function FeaturedServices() {
               <Link href={`/services/${category.slug}`}>
                 <div className="group relative bg-white rounded-3xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-500 hover:-translate-y-2 text-center p-6">
                   {/* Icon */}
-                  <div className="w-16 h-16 bg-blush-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-rose-100 transition-colors">
+                  <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-accent transition-colors">
                     {(() => {
                       const Icon = iconMap[category.icon] || Sparkles;
-                      return <Icon className="w-8 h-8 text-rose-600" />;
+                      return <Icon className="w-8 h-8 text-primary" />;
                     })()}
                   </div>
 
                   {/* Name */}
-                  <h3 className="text-xl font-display text-noir mb-2">{category.name}</h3>
+                  <h3 className="text-xl font-display text-foreground mb-2">{category.name}</h3>
 
                   {/* Starting Price */}
-                  <p className="text-sm text-rose-700 font-medium mb-3">From {category.startingPrice}</p>
+                  <p className="text-sm text-primary font-medium mb-3">From {category.startingPrice}</p>
 
                   {/* Arrow */}
-                  <ArrowRight className="w-5 h-5 text-rose-400 mx-auto group-hover:text-rose-600 group-hover:translate-x-1 transition-all" />
+                  <ArrowRight className="w-5 h-5 text-primary mx-auto group-hover:text-primary group-hover:translate-x-1 transition-all" />
                 </div>
               </Link>
             </motion.div>
@@ -209,7 +209,7 @@ export function FeaturedServices() {
           className="text-center mt-12"
         >
           <Link href="/services">
-            <Button variant="rose" size="lg" className="group">
+            <Button variant="primary" size="lg" className="group">
               View Full Service Menu
               <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>

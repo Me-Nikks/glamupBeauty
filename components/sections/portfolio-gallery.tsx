@@ -34,7 +34,7 @@ export function PortfolioGallery({ showAll = false, limit = 8 }: PortfolioGaller
   const displayItems = showAll ? filteredItems : filteredItems.slice(0, limit);
 
   return (
-    <section className="py-24 lg:py-32 bg-blush-50">
+    <section className="py-24 lg:py-32 bg-accent">
       <Container>
         {/* Section Header */}
         <motion.div
@@ -43,14 +43,14 @@ export function PortfolioGallery({ showAll = false, limit = 8 }: PortfolioGaller
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <span className="inline-block text-sm tracking-[0.3em] uppercase text-rose-700 font-medium mb-4">
+          <span className="inline-block text-sm tracking-[0.3em] uppercase text-primary font-medium mb-4">
             Our Work
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-noir mb-6">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display text-foreground mb-6">
             The Portfolio
           </h2>
           <div className="section-divider mb-6" />
-          <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
+          <p className="text-lg text-muted max-w-2xl mx-auto">
             Browse our Instagram-worthy transformations and get inspired for your next look.
           </p>
         </motion.div>
@@ -68,8 +68,8 @@ export function PortfolioGallery({ showAll = false, limit = 8 }: PortfolioGaller
               onClick={() => setActiveCategory(category.id)}
               className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                 activeCategory === category.id
-                  ? 'bg-rose-700 text-white shadow-lg'
-                  : 'bg-white text-charcoal hover:bg-blush-100 shadow-sm'
+                  ? 'bg-primary text-white shadow-lg'
+                  : 'bg-white text-muted hover:bg-accent shadow-sm'
               }`}
             >
               {category.label}
@@ -104,7 +104,7 @@ export function PortfolioGallery({ showAll = false, limit = 8 }: PortfolioGaller
                   </div>
 
                   {/* Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-noir/80 via-noir/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300" />
 
                   {/* Content on Hover */}
                   <div className="absolute inset-0 flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 transition-all duration-300">
@@ -116,7 +116,7 @@ export function PortfolioGallery({ showAll = false, limit = 8 }: PortfolioGaller
                       </div>
                     </div>
                     <p className="text-white text-sm font-medium">{item.description}</p>
-                    <p className="text-white/70 text-xs">by {item.stylist}</p>
+                    <p className="text-mist text-xs">by {item.stylist}</p>
                   </div>
                 </div>
               </motion.div>
@@ -148,11 +148,11 @@ export function PortfolioGallery({ showAll = false, limit = 8 }: PortfolioGaller
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-noir/95 flex items-center justify-center p-4"
+              className="fixed inset-0 z-50 bg-foreground/95 flex items-center justify-center p-4"
               onClick={() => setSelectedImage(null)}
             >
               <button
-                className="absolute top-6 right-6 p-2 text-white hover:text-rose-400 transition-colors"
+                className="absolute top-6 right-6 p-2 text-white hover:text-primary transition-colors"
                 onClick={() => setSelectedImage(null)}
               >
                 <X className="w-8 h-8" />
@@ -174,15 +174,15 @@ export function PortfolioGallery({ showAll = false, limit = 8 }: PortfolioGaller
                 </div>
 
                 {/* Info Panel */}
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-noir via-noir/90 to-transparent p-8">
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary via-primary/90 to-transparent p-8">
                   <div className="flex items-center gap-4 mb-3">
                     <div className="flex items-center gap-2 text-white">
-                      <Heart className="w-5 h-5 fill-rose-500 text-rose-500" />
+                      <Heart className="w-5 h-5 fill-primary text-primary" />
                       <span>{selectedImage.likes.toLocaleString()}</span>
                     </div>
                   </div>
                   <p className="text-white text-lg font-medium mb-1">{selectedImage.description}</p>
-                  <p className="text-white/60">by {selectedImage.stylist}</p>
+                  <p className="text-mist">by {selectedImage.stylist}</p>
                 </div>
               </motion.div>
             </motion.div>

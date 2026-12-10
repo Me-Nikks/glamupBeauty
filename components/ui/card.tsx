@@ -20,7 +20,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
             // Variants
             'bg-white': variant === 'default',
             'bg-white shadow-lg': variant === 'elevated',
-            'bg-white border border-blush-200': variant === 'bordered',
+            'bg-white border border-border': variant === 'bordered',
             'bg-white/80 backdrop-blur-sm border border-white/20': variant === 'glass',
             // Padding
             'p-0': padding === 'none',
@@ -85,7 +85,7 @@ CardContent.displayName = 'CardContent';
 const CardTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>(
   ({ className, children, ...props }, ref) => {
     return (
-      <h3 ref={ref} className={clsx('text-xl font-serif font-semibold text-noir', className)} {...props}>
+      <h3 ref={ref} className={clsx('text-xl font-serif font-semibold text-foreground', className)} {...props}>
         {children}
       </h3>
     );
@@ -97,7 +97,7 @@ CardTitle.displayName = 'CardTitle';
 const CardDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElement>>(
   ({ className, children, ...props }, ref) => {
     return (
-      <p ref={ref} className={clsx('text-charcoal/70 mt-2', className)} {...props}>
+      <p ref={ref} className={clsx('text-muted mt-2', className)} {...props}>
         {children}
       </p>
     );
