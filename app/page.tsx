@@ -1,4 +1,5 @@
 import { Hero } from '@/components/sections/hero';
+import { Proprietor } from '@/components/sections/proprietor';
 import { FeaturedServices } from '@/components/sections/services-menu';
 import { StylistsGrid } from '@/components/sections/stylists-grid';
 import { PortfolioGallery } from '@/components/sections/portfolio-gallery';
@@ -17,6 +18,9 @@ export default function HomePage() {
     <>
       {/* Hero Section - Split layout with stunning imagery and booking CTA */}
       <Hero />
+
+      {/* Founder / Proprietor Section */}
+      <Proprietor />
 
       {/* Featured Services - Service category cards with starting prices */}
       <FeaturedServices />
